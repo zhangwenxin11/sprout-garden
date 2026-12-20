@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🐾 布鲁伊的花园 · 儿童每日学习工作台</title>
+<style>
+/* ====== RESET & BASE ====== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --sky:#4fc3f7;--sky-l:#81d4fa;--grass:#66bb6a;--grass-l:#a5d6a7;
+  --sun:#f9b81b;--sun-l:#ffd54f;--white:#fff;--card:rgba(255,255,255,.92);
+  --text:#3e2723;--text-l:#6d4c41;--pink:#f48fb1;--purple:#ba68c8;
+  --orange:#ffb74d;--red:#ef5350;--teal:#4db6ac;--blue:#5c6bc0;
+  --shadow:0 4px 15px rgba(0,0,0,.12);--shadow-s:0 2px 8px rgba(0,0,0,.08);
+  --radius:16px;--radius-s:10px;--radius-l:24px;
+}
+html,body{height:100%}
+body{
+  font-family:'Comic Sans MS','Chalkboard SE','Hiragino Sans GB','Microsoft YaHei',cursive,sans-serif;
+  background:linear-gradient(180deg,#4fc3f7 0%,#81d4fa 30%,#a5d6a7 65%,#f9b81b 100%);
+  background-attachment:fixed;color:var(--text);min-height:100vh;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+#app{max-width:520px;margin:0 auto;min-height:100vh;background:inherit;position:relative;display:flex;flex-direction:column}
+
+/* ====== ANIMATIONS ====== */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateX(0)}50%{transform:translateX(20px)}}
+@keyframes float2{0%,100%{transform:translateX(0)}50%{transform:translateX(-15px)}}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flash{0%,100%{background:var(--card)}50%{background:#e8f5e9}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes heartpop{0%{transform:scale(0) translateY(0);opacity:1}100%{transform:scale(2) translateY(-40px);opacity:0}}
+@keyframes glow{0%,100%{box-shadow:0 0 5px var(--sun)}50%{box-shadow:0 0 20px var(--sun)}}
+
+/* ====== SKY DECORATION ====== */
+.sky-strip{position:relative;height:50px;overflow:hidden;flex-shrink:0;background:linear-gradient(180deg,#4fc3f7,#81d4fa)}
+.rainbow-deco{position:absolute;top:-30px;right:-10px;width:60px;height:60px;border-radius:50%;border:5px solid transparent;border-top-color:#f44336;border-right-color:#ff9800;border-bottom-color:#ffeb3b;opacity:.4;animation:spin 20s linear infinite}
+.sun-deco{position:absolute;top:5px;left:10px;font-size:28px;animation:spin 12s linear infinite;z-index:1}
+.cloud-deco{position:absolute;font-size:24px;animation:float 6s ease-in-out infinite;z-index:2}
+.cloud-deco.c1{top:8px;left:30%;animation:float2 7s ease-in-out infinite}
+.cloud-deco.c2{top:12px;right:15%;animation:float 8s ease-in-out infinite}
+.cloud-deco.c3{top:6px;left:55%;animation:float2 9s ease-in-out infinite}
+.star-deco{position:absolute;font-size:12px;color:#fff;animation:twinkle 2s ease-in-out infinite}
+.star-deco.s1{top:10px;left:20%}.star-deco.s2{top:25px;left:60%}.star-deco.s3{top:5px;left:80%}
+.star-deco.s4{top:20px;left:45%}
+
+/* ====== HEADER ====== */
+header{
+  background:linear-gradient(135deg,var(--sun),var(--sun-l));
+  padding:14px 16px;text-align:center;box-shadow:var(--shadow-s);flex-shrink:0;
+  border-bottom:3px solid rgba(255,255,255,.5);position:relative;overflow:hidden;
+}
+header h1{font-size:20px;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,.2);margin-bottom:4px;animation:wiggle 3s ease-in-out infinite}
+header .date{font-size:13px;color:#fff;opacity:.95;text-shadow:1px 1px 2px rgba(0,0,0,.15)}
+
+/* ====== LAYOUT ====== */
+.main-area{display:flex;flex:1;min-height:0}
+.nav-bar{
+  width:68px;flex-shrink:0;background:rgba(255,255,255,.7);padding:6px;
+  display:flex;flex-direction:column;gap:6px;overflow-y:auto;
+  border-right:2px solid rgba(255,255,255,.4);
+}
+.nav-btn{
+  width:56px;height:56px;border-radius:14px;border:none;font-size:24px;
+  cursor:pointer;transition:all .25s ease;display:flex;align-items:center;
+  justify-content:center;background:rgba(255,255,255,.6);position:relative;flex-shrink:0;
+}
+.nav-btn:active{transform:scale(.9)}
+.nav-btn.active{transform:scale(1.05);box-shadow:0 0 0 3px rgba(255,255,255,.8),var(--shadow-s)}
+.nav-btn .label{position:absolute;bottom:-1px;font-size:8px;color:var(--text);font-weight:bold;white-space:nowrap;line-height:1}
+.nav-btn[data-module="garden"]{background:linear-gradient(135deg,#ffd54f,#ffb74d)}
+.nav-btn[data-module="garden"].active{background:linear-gradient(135deg,#ffd54f,#f9b81b)}
+.nav-btn[data-module="english"]{background:linear-gradient(135deg,#90caf9,#64b5f6)}
+.nav-btn[data-module="english"].active{background:linear-gradient(135deg,#64b5f6,#42a5f5)}
+.nav-btn[data-module="thinking"]{background:linear-gradient(135deg,#ce93d8,#ba68c8)}
+.nav-btn[data-module="thinking"].active{background:linear-gradient(135deg,#ba68c8,#ab47bc)}
+.nav-btn[data-module="literacy"]{background:linear-gradient(135deg,#a5d6a7,#66bb6a)}
+.nav-btn[data-module="literacy"].active{background:linear-gradient(135deg,#66bb6a,#4caf50)}
+.nav-btn[data-module="habits"]{background:linear-gradient(135deg,#fff59d,#fdd835)}
+.nav-btn[data-module="habits"].active{background:linear-gradient(135deg,#fdd835,#f9a825)}
+.nav-btn[data-module="books"]{background:linear-gradient(135deg,#ffab91,#ff8a65)}
+.nav-btn[data-module="books"].active{background:linear-gradient(135deg,#ff8a65,#ff7043)}
+.nav-btn[data-module="science"]{background:linear-gradient(135deg,#80deea,#4dd0e1)}
+.nav-btn[data-module="science"].active{background:linear-gradient(135deg,#4dd0e1,#26c6da)}
+.nav-btn[data-module="pet"]{background:linear-gradient(135deg,#f8bbd0,#f48fb1)}
+.nav-btn[data-module="pet"].active{background:linear-gradient(135deg,#f48fb1,#ec407a)}
+.nav-btn[data-module="errors"]{background:linear-gradient(135deg,#ef9a9a,#e57373)}
+.nav-btn[data-module="errors"].active{background:linear-gradient(135deg,#e57373,#ef5350)}
+.nav-btn.err-badge::after{
+  content:attr(data-count);position:absolute;top:-4px;right:-4px;
+  background:#f44336;color:#fff;font-size:11px;min-width:18px;height:18px;
+  border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-weight:bold;padding:0 4px;box-shadow:0 2px 4px rgba(0,0,0,.3);
+}
+
+.content-area{flex:1;overflow-y:auto;padding:10px;-webkit-overflow-scrolling:touch}
+.content-area::-webkit-scrollbar{width:4px}
+.content-area::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:2px}
+.panel{display:none;animation:slideUp .3s ease}
+.panel.active{display:block}
+
+/* ====== CARDS & COMPONENTS ====== */
+.card{
+  background:var(--card);border-radius:var(--radius);padding:14px;margin-bottom:12px;
+  box-shadow:var(--shadow-s);border:2px solid transparent;transition:all .3s ease;
+}
+.card.done{border-color:var(--grass);background:rgba(232,245,233,.95)}
+.card h3{font-size:15px;margin-bottom:10px;color:var(--text);display:flex;align-items:center;gap:6px}
+.card .sub{font-size:12px;color:var(--text-l);margin-bottom:8px}
+.section-title{
+  font-size:16px;color:var(--text);margin:12px 0 8px;font-weight:bold;
+  display:flex;align-items:center;gap:6px;
+}
+.btn{
+  border:none;border-radius:var(--radius-s);padding:10px 16px;font-size:14px;
+  cursor:pointer;transition:all .2s ease;font-family:inherit;font-weight:bold;
+  color:#fff;display:inline-flex;align-items:center;gap:4px;justify-content:center;
+  min-height:42px;
+}
+.btn:active{transform:scale(.95)}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
+.btn-primary{background:linear-gradient(135deg,var(--sun),var(--sun-l));color:var(--text)}
+.btn-blue{background:linear-gradient(135deg,#42a5f5,#5c6bc0)}
+.btn-green{background:linear-gradient(135deg,#66bb6a,#4caf50)}
+.btn-purple{background:linear-gradient(135deg,#ba68c8,#ab47bc)}
+.btn-pink{background:linear-gradient(135deg,#f48fb1,#ec407a)}
+.btn-red{background:linear-gradient(135deg,#ef5350,#e53935)}
+.btn-teal{background:linear-gradient(135deg,#4db6ac,#26a69a)}
+.btn-sm{padding:6px 12px;font-size:12px;min-height:32px}
+.btn-lg{padding:14px 24px;font-size:16px;width:100%}
+.btn-outline{background:rgba(255,255,255,.7);color:var(--text);border:2px solid var(--text-l)}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:bold;margin:2px}
+.tag-en{background:#e3f2fd;color:#1565c0}
+.tag-think{background:#f3e5f5;color:#7b1fa2}
+.tag-lit{background:#e8f5e9;color:#2e7d32}
+.tag-err{background:#ffebee;color:#c62828}
+.tag-sci{background:#e0f7fa;color:#00838f}
+.tag-book{background:#fbe9e7;color:#bf360c}
+
+/* ====== STATUS BAR ====== */
+.status-bar{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.stat-pill{
+  background:var(--card);border-radius:20px;padding:6px 14px;font-size:14px;
+  font-weight:bold;display:flex;align-items:center;gap:4px;box-shadow:var(--shadow-s);
+}
+.stat-pill .num{color:var(--text);font-size:16px}
+
+/* ====== GARDEN MODULE ====== */
+.char-row{display:flex;justify-content:center;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.char-avatar{
+  width:64px;height:64px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:32px;cursor:pointer;transition:all .3s;
+  border:4px solid;box-shadow:var(--shadow-s);position:relative;
+}
+.char-avatar:hover{transform:translateY(-6px)}
+.char-avatar .nm{position:absolute;bottom:-14px;font-size:10px;white-space:nowrap}
+.ca1{border-color:var(--sky);background:linear-gradient(135deg,#b3e5fc,#4fc3f7)}
+.ca2{border-color:var(--orange);background:linear-gradient(135deg,#ffe0b2,#ffb74d)}
+.ca3{border-color:var(--grass);background:linear-gradient(135deg,#c8e6c9,#66bb6a)}
+.ca4{border-color:var(--pink);background:linear-gradient(135deg:#f8bbd0,#f48fb1)}
+.garden-plot{
+  background:linear-gradient(180deg,#e8f5e9,#a5d6a7);border-radius:var(--radius);
+  padding:14px;min-height:80px;margin-bottom:10px;display:flex;flex-wrap:wrap;
+  gap:6px;align-items:center;justify-content:center;border:2px dashed rgba(102,187,106,.5);
+}
+.garden-item{font-size:32px;animation:pop .4s ease;cursor:default;transition:transform .2s}
+.garden-item:hover{transform:scale(1.3)}
+.garden-empty{color:var(--text-l);font-size:13px;text-align:center;width:100%}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.shop-item{
+  background:rgba(255,255,255,.8);border-radius:var(--radius-s);padding:10px;
+  text-align:center;transition:all .25s;cursor:pointer;
+}
+.shop-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-s)}
+.shop-item .emoji{font-size:28px;display:block;margin-bottom:4px}
+.shop-item .nm{font-size:12px;font-weight:bold;color:var(--text)}
+.shop-item .cost{font-size:11px;color:var(--text-l);margin-top:2px}
+.shop-item.disabled{opacity:.4;filter:grayscale(.6)}
+.reward-item{
+  display:flex;align-items:center;gap:8px;padding:10px;background:rgba(255,255,255,.7);
+  border-radius:var(--radius-s);margin-bottom:8px;
+}
+.reward-item .info{flex:1}
+.reward-item .nm{font-size:13px;font-weight:bold}
+.reward-item .cost{font-size:11px;color:var(--text-l)}
+.reward-item.claimed{opacity:.5}
+.reward-item.claimed .btn{background:var(--grass)!important}
+
+/* ====== TASK CARDS ====== */
+.task-card{
+  background:var(--card);border-radius:var(--radius);padding:14px;margin-bottom:12px;
+  box-shadow:var(--shadow-s);border:3px solid transparent;transition:all .3s;
+  animation:slideUp .3s ease;
+}
+.task-card.done{border-color:var(--grass);background:rgba(232,245,233,.95)}
+.task-card .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.task-card .head h3{font-size:15px;display:flex;align-items:center;gap:6px}
+.done-badge{background:var(--grass);color:#fff;font-size:11px;padding:2px 10px;border-radius:10px;font-weight:bold}
+.task-content{font-size:14px;line-height:1.6}
+.question-box{
+  background:rgba(255,255,255,.6);border-radius:var(--radius-s);padding:14px;
+  text-align:center;margin-bottom:10px;min-height:60px;display:flex;
+  align-items:center;justify-content:center;flex-direction:column;
+}
+.big-emoji{font-size:40px;margin:4px}
+.options-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.opt-btn{
+  padding:10px 18px;border-radius:var(--radius-s);border:2px solid transparent;
+  font-size:14px;font-weight:bold;cursor:pointer;transition:all .2s;
+  font-family:inherit;background:#fff;color:var(--text);box-shadow:var(--shadow-s);
+  min-width:60px;
+}
+.opt-btn:active{transform:scale(.92)}
+.opt-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.opt-btn.correct{background:#c8e6c9;border-color:var(--grass);color:var(--grass)}
+.opt-btn.wrong{background:#ffcdd2;border-color:var(--red);color:var(--red);animation:shake .4s}
+.answer-feedback{text-align:center;margin-top:8px;font-size:14px;font-weight:bold;min-height:20px}
+.answer-feedback.ok{color:var(--grass)}
+.answer-feedback.no{color:var(--red)}
+.translate{font-size:13px;color:var(--text-l);margin-top:4px;text-align:center}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.action-row .btn{flex:1;min-width:80px}
+.action-row .btn small{font-size:10px;opacity:.8;display:block;margin-top:2px}
+
+/* ====== HABITS ====== */
+.habit-check{
+  display:flex;align-items:center;justify-content:space-between;padding:10px;
+  background:rgba(255,255,255,.6);border-radius:var(--radius-s);margin-bottom:6px;
+}
+.habit-check.done{background:rgba(200,230,201,.6)}
+.habit-check .nm{font-size:14px;font-weight:bold}
+.habit-check .btns{display:flex;gap:6px}
+.habit-check .hb-btn{
+  width:40px;height:36px;border:none;border-radius:8px;font-size:18px;
+  cursor:pointer;transition:all .2s;
+}
+.habit-check .hb-btn.yes{background:var(--grass);color:#fff}
+.habit-check .hb-btn.no{background:var(--red);color:#fff}
+.habit-check .hb-btn:active{transform:scale(.85)}
+.habit-check .hb-btn.sel{box-shadow:0 0 0 3px rgba(255,255,255,.8),var(--shadow-s)}
+
+/* ====== BOOKS ====== */
+.book-content{
+  background:rgba(255,255,255,.7);border-radius:var(--radius-s);padding:14px;
+  margin-bottom:10px;line-height:1.8;font-size:14px;
+}
+.book-content p{margin-bottom:8px}
+
+/* ====== PET MODULE ====== */
+.pet-display{text-align:center;margin-bottom:12px;position:relative}
+.pet-svg{width:140px;height:140px;display:block;margin:0 auto;transition:all .3s}
+.pet-svg.happy{animation:bounce 1s ease infinite}
+.pet-name{
+  display:inline-block;background:var(--card);padding:4px 14px;border-radius:14px;
+  font-size:15px;font-weight:bold;margin-top:4px;cursor:pointer;border:2px solid var(--pink);
+}
+.pet-stats{margin-bottom:12px}
+.stat-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.stat-row .lbl{font-size:13px;width:60px;text-align:right}
+.stat-bar{flex:1;height:14px;background:rgba(255,255,255,.5);border-radius:7px;overflow:hidden}
+.stat-fill{height:100%;border-radius:7px;transition:width .5s ease}
+.stat-fill.hunger{background:linear-gradient(90deg,#ff7043,#ffab91)}
+.stat-fill.clean{background:linear-gradient(90deg,#4fc3f7,#81d4fa)}
+.stat-fill.mood{background:linear-gradient(90deg,#f48fb1,#f8bbd0)}
+.stat-row .val{font-size:12px;width:30px;font-weight:bold}
+.pet-clothes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cloth-item{
+  text-align:center;cursor:pointer;padding:8px;border-radius:var(--radius-s);
+  background:rgba(255,255,255,.7);transition:all .2s;
+}
+.cloth-item:hover{transform:translateY(-3px)}
+.cloth-item.equipped{box-shadow:0 0 0 3px var(--pink)}
+.cloth-item .emoji{font-size:28px}
+.cloth-item .nm{font-size:11px;margin-top:2px}
+.cloth-item .cost{font-size:10px;color:var(--text-l)}
+.cloth-item.disabled{opacity:.4;filter:grayscale(.6);cursor:not-allowed}
+
+/* ====== ERROR BOOK ====== */
+.err-item{
+  background:var(--card);border-radius:var(--radius-s);padding:12px;margin-bottom:8px;
+  border-left:4px solid var(--red);
+}
+.err-item .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.err-item .q{font-size:14px}
+.err-item .ans{font-size:13px;color:var(--grass);font-weight:bold;margin-top:4px;display:none}
+.err-item.reviewing .ans{display:block;animation:slideUp .3s}
+.err-item.mastered{opacity:.5;border-left-color:var(--grass)}
+.err-empty{text-align:center;color:var(--text-l);font-size:14px;padding:20px}
+
+/* ====== FOOTER ====== */
+footer{
+  background:rgba(255,255,255,.85);padding:10px;flex-shrink:0;
+  border-top:3px solid rgba(255,255,255,.5);box-shadow:0 -2px 10px rgba(0,0,0,.05);
+}
+.footer-btns{display:flex;gap:8px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}
+.footer-btns .btn{flex:1;min-width:70px;font-size:13px}
+.resource-links{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.res-link{
+  font-size:11px;padding:4px 8px;border-radius:8px;text-decoration:none;
+  background:rgba(255,255,255,.7);color:var(--blue);transition:all .2s;font-weight:bold;
+}
+.res-link:hover{background:var(--blue);color:#fff}
+
+/* ====== MODAL ====== */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-overlay.show{display:flex;animation:slideUp .2s ease}
+.modal-box{
+  background:#fff;border-radius:var(--radius-l);padding:20px;max-width:420px;
+  width:100%;max-height:80vh;overflow-y:auto;box-shadow:var(--shadow);
+}
+.modal-box h2{font-size:18px;margin-bottom:12px;text-align:center}
+.modal-box p{font-size:14px;line-height:1.6;margin-bottom:8px}
+.modal-box .close-btn{margin-top:12px}
+
+/* ====== RECORDING ====== */
+.rec-indicator{
+  display:none;align-items:center;gap:6px;font-size:12px;color:var(--red);
+  font-weight:bold;
+}
+.rec-indicator.active{display:flex}
+.rec-dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:twinkle 1s ease infinite}
+.audio-player{margin-top:6px;width:100%;max-width:280px}
+
+/* ====== TOAST ====== */
+.toast{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:rgba(0,0,0,.8);color:#fff;padding:12px 24px;border-radius:var(--radius);
+  font-size:15px;z-index:10000;opacity:0;pointer-events:none;transition:opacity .3s;
+  text-align:center;max-width:300px;
+}
+.toast.show{opacity:1}
+.toast .emoji{font-size:28px;display:block;margin-bottom:4px}
+
+/* ====== MATH ====== */
+.math-display{font-size:24px;text-align:center;padding:14px;background:rgba(255,255,255,.6);border-radius:var(--radius-s);margin-bottom:10px}
+.math-emoji{font-size:20px;line-height:1.4;word-break:break-all;display:inline-block}
+.strike{text-decoration:line-through;opacity:.5}
+
+/* ====== LITERACY ====== */
+.char-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.char-cell{
+  background:rgba(255,255,255,.7);border-radius:var(--radius-s);padding:10px;
+  text-align:center;cursor:pointer;transition:all .25s;border:2px solid transparent;
+}
+.char-cell:hover{transform:translateY(-3px);box-shadow:var(--shadow-s)}
+.char-cell .ch{font-size:28px;font-weight:bold}
+.char-cell .py{font-size:11px;color:var(--text-l)}
+.char-cell .st{font-size:10px;margin-top:2px}
+.char-cell.known{border-color:var(--grass);background:rgba(200,230,201,.6)}
+.char-cell.unknown{border-color:var(--red)}
+.big-char-display{text-align:center;padding:20px;background:rgba(255,255,255,.6);border-radius:var(--radius);margin-bottom:10px}
+.big-char{font-size:60px;font-weight:bold;line-height:1.2}
+.big-py{font-size:18px;color:var(--text-l)}
+.big-words{font-size:14px;color:var(--text);margin-top:6px}
+
+/* ====== SORT GAME ====== */
+.sort-items{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.sort-item{
+  font-size:28px;cursor:pointer;padding:6px;border-radius:10px;
+  background:rgba(255,255,255,.7);transition:all .2s;
+}
+.sort-item:hover{transform:scale(1.1)}
+.sort-item.selected{box-shadow:0 0 0 3px var(--sun);transform:scale(1.1)}
+.sort-item.placed{opacity:.3;pointer-events:none}
+.sort-boxes{display:flex;gap:8px;justify-content:center}
+.sort-box{
+  flex:1;min-width:90px;min-height:80px;background:rgba(255,255,255,.5);
+  border-radius:var(--radius-s);border:2px dashed var(--text-l);padding:8px;
+  text-align:center;cursor:pointer;transition:all .2s;
+}
+.sort-box .title{font-size:12px;font-weight:bold;margin-bottom:4px}
+.sort-box .items{font-size:20px;line-height:1.4}
+.sort-box.target{border-color:var(--sun);background:rgba(255,213,79,.3)}
+.sort-box.correct{border-color:var(--grass);background:rgba(200,230,201,.4)}
+
+/* ====== RESPONSIVE ====== */
+@media(max-width:480px){
+  .nav-bar{width:56px;padding:4px;gap:4px}
+  .nav-btn{width:46px;height:46px;font-size:20px;border-radius:11px}
+  .nav-btn .label{font-size:7px}
+  header h1{font-size:18px}
+  .char-avatar{width:54px;height:54px;font-size:28px}
+  .content-area{padding:8px}
+  .card,.task-card{padding:12px}
+  .big-emoji{font-size:32px}
+  .pet-svg{width:120px;height:120px}
+  .big-char{font-size:48px}
+  .garden-item{font-size:28px}
+  .footer-btns .btn{font-size:12px;padding:8px 6px;min-width:60px}
+}
+@media(max-width:360px){
+  .nav-bar{width:50px}
+  .nav-btn{width:42px;height:42px;font-size:18px}
+  .shop-grid{grid-template-columns:repeat(2,1fr)}
+  .char-grid{grid-template-columns:repeat(2,1fr)}
+  .sort-boxes{flex-direction:column}
+  .sort-box{min-width:100%}
+}
+@media(min-width:481px){
+  .nav-bar{width:72px}
+  .nav-btn{width:60px;height:60px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- Sky Decoration -->
+  <div class="sky-strip">
+    <div class="rainbow-deco"></div>
+    <div class="sun-deco">☀️</div>
+    <div class="cloud-deco">☁️</div>
+    <div class="cloud-deco c1">☁️</div>
+    <div class="cloud-deco c2">☁️</div>
+    <div class="cloud-deco c3">☁️</div>
+    <div class="star-deco s1">⭐</div>
+    <div class="star-deco s2">⭐</div>
+    <div class="star-deco s3">✨</div>
+    <div class="star-deco s4">✨</div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <h1>🐾 布鲁伊的花园</h1>
+    <div class="date" id="dateDisplay"></div>
+  </header>
+
+  <!-- Main Area -->
+  <div class="main-area">
+    <!-- Navigation -->
+    <nav class="nav-bar" id="navBar">
+      <button class="nav-btn active" data-module="garden">🌻<span class="label">花园</span></button>
+      <button class="nav-btn" data-module="english">🗽<span class="label">英语</span></button>
+      <button class="nav-btn" data-module="thinking">🧠<span class="label">思维</span></button>
+      <button class="nav-btn" data-module="literacy">📚<span class="label">识字</span></button>
+      <button class="nav-btn" data-module="habits">🌟<span class="label">习惯</span></button>
+      <button class="nav-btn" data-module="books">📖<span class="label">绘本</span></button>
+      <button class="nav-btn" data-module="science">🔬<span class="label">科普</span></button>
+      <button class="nav-btn" data-module="pet">🐱<span class="label">宠物</span></button>
+      <button class="nav-btn" data-module="errors" id="errNavBtn">📒<span class="label">错题</span></button>
+    </nav>
+
+    <!-- Content -->
+    <div class="content-area" id="contentArea">
+      <!-- Panels rendered by JS -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-btns">
+      <button class="btn btn-primary" onclick="showEncourage()">🌟 鼓励</button>
+      <button class="btn btn-blue" onclick="showReview()">📊 复盘</button>
+      <button class="btn btn-purple" onclick="showSettings()">⚙️ 设置</button>
+      <button class="btn btn-red" onclick="resetAll()">🔄 重置</button>
+    </div>
+    <div class="resource-links">
+      <a class="res-link" href="https://search.bilibili.com/all?keyword=英语儿歌" target="_blank">🎵 英语儿歌</a>
+      <a class="res-link" href="https://search.bilibili.com/all?keyword=儿童思维游戏" target="_blank">🧠 思维游戏</a>
+      <a class="res-link" href="https://search.bilibili.com/all?keyword=识字动画" target="_blank">📚 识字动画</a>
+      <a class="res-link" href="https://search.bilibili.com/all?keyword=儿童绘本故事" target="_blank">📖 绘本故事</a>
+      <a class="res-link" href="https://search.bilibili.com/all?keyword=儿童科普" target="_blank">🔬 少儿科普</a>
+      <a class="res-link" href="https://search.bilibili.com/all?keyword=布鲁伊Bluey" target="_blank">🐾 布鲁伊</a>
+    </div>
+  </footer>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const DATA = {
+  english: {
+    nursery: [
+      {en:"Hello, how are you?",zh:"你好，你好吗？"},
+      {en:"Good morning, sunshine!",zh:"早上好，阳光！"},
+      {en:"I love you, Mommy!",zh:"我爱你，妈妈！"},
+      {en:"Let's play together!",zh:"我们一起玩吧！"},
+      {en:"What's your name?",zh:"你叫什么名字？"},
+      {en:"I am happy today!",zh:"我今天很开心！"},
+      {en:"The sky is blue.",zh:"天空是蓝色的。"},
+      {en:"I like apples.",zh:"我喜欢苹果。"},
+      {en:"Time to go to bed!",zh:"该睡觉啦！"},
+      {en:"See you tomorrow!",zh:"明天见！"}
+    ],
+    oral: [
+      {en:"Look at the lion!",zh:"看那只狮子！"},
+      {en:"The elephant is so big!",zh:"大象好大呀！"},
+      {en:"Monkeys love bananas.",zh:"猴子喜欢香蕉。"},
+      {en:"The bird can fly high.",zh:"鸟能飞很高。"},
+      {en:"Fish swim in the water.",zh:"鱼在水里游。"},
+      {en:"The giraffe is tall.",zh:"长颈鹿很高。"},
+      {en:"Pandas are so cute!",zh:"熊猫太可爱了！"},
+      {en:"The tiger says roar!",zh:"老虎说吼～！"}
+    ],
+    words: [
+      {emoji:"🍎",en:"apple",opts:["apple","banana","cat","dog"]},
+      {emoji:"🍌",en:"banana",opts:["cat","banana","dog","fish"]},
+      {emoji:"🐱",en:"cat",opts:["cat","dog","bird","sun"]},
+      {emoji:"🐶",en:"dog",opts:["sun","dog","moon","star"]},
+      {emoji:"🐦",en:"bird",opts:["fish","bird","apple","cat"]},
+      {emoji:"🐟",en:"fish",opts:["fish","dog","cat","banana"]},
+      {emoji:"🌸",en:"flower",opts:["tree","flower","star","moon"]},
+      {emoji:"🌙",en:"moon",opts:["sun","moon","star","flower"]},
+      {emoji:"☀️",en:"sun",opts:["sun","moon","cat","dog"]},
+      {emoji:"⭐",en:"star",opts:["moon","star","sun","flower"]},
+      {emoji:"🚗",en:"car",opts:["car","bus","cat","dog"]},
+      {emoji:"🚌",en:"bus",opts:["bus","car","fish","bird"]}
+    ]
+  },
+  thinking: {
+    findDiff: [
+      {row:['🍎','🍎','🍎','🍎','🍌'],diff:4},
+      {row:['🐶','🐱','🐶','🐶','🐶'],diff:1},
+      {row:['⭐','⭐','🌙','⭐','⭐'],diff:2},
+      {row:['🌸','🌸','🌸','🌻','🌸'],diff:3},
+      {row:['🚗','🚗','🚗','🚗','🚲'],diff:4},
+      {row:['🔵','🔴','🔵','🔵','🔵'],diff:1}
+    ],
+    count: [
+      {emoji:'🍎',n:3},{emoji:'🐱',n:4},{emoji:'⭐',n:5},{emoji:'🌸',n:2},
+      {emoji:'🐶',n:6},{emoji:'🚗',n:3},{emoji:'🌙',n:7},{emoji:'🐦',n:4}
+    ],
+    shapes: [
+      {name:'圆形',emoji:'🔴',opts:['三角形','圆形','方形']},
+      {name:'三角形',emoji:'🔺',opts:['圆形','方形','三角形']},
+      {name:'方形',emoji:'🟦',opts:['方形','三角形','圆形']},
+      {name:'圆形',emoji:'🟢',opts:['三角形','圆形','方形']},
+      {name:'方形',emoji:'🟧',opts:['方形','圆形','三角形']}
+    ],
+    sort: [
+      {emoji:'🍎',cat:'fruit'},{emoji:'🍌',cat:'fruit'},{emoji:'🍇',cat:'fruit'},{emoji:'🍊',cat:'fruit'},
+      {emoji:'🐱',cat:'animal'},{emoji:'🐶',cat:'animal'},{emoji:'🐰',cat:'animal'},{emoji:'🐦',cat:'animal'},
+      {emoji:'🚗',cat:'vehicle'},{emoji:'🚌',cat:'vehicle'},{emoji:'✈️',cat:'vehicle'},{emoji:'🚲',cat:'vehicle'}
+    ],
+    mathAdd: [
+      {a:1,b:2},{a:2,b:3},{a:1,b:4},{a:3,b:2},{a:2,b:2},
+      {a:1,b:5},{a:4,b:1},{a:3,b:3},{a:2,b:4},{a:5,b:5}
+    ],
+    mathSub: [
+      {a:5,b:2},{a:4,b:1},{a:6,b:3},{a:3,b:2},{a:7,b:4},
+      {a:8,b:5},{a:10,b:5},{a:9,b:3}
+    ]
+  },
+  literacy: {
+    chars: [
+      {ch:'大',py:'dà',words:'大小 大人 大家'},{ch:'小',py:'xiǎo',words:'小心 小鸟 小草'},
+      {ch:'上',py:'shàng',words:'上面 上山 上学'},{ch:'下',py:'xià',words:'下面 下雨 下山'},
+      {ch:'人',py:'rén',words:'大人 人口 人们'},{ch:'口',py:'kǒu',words:'口水 开口 人口'},
+      {ch:'手',py:'shǒu',words:'小手 手心 双手'},{ch:'目',py:'mù',words:'目光 耳目 目标'},
+      {ch:'日',py:'rì',words:'日月 生日 日子'},{ch:'月',py:'yuè',words:'月亮 月光 明月'},
+      {ch:'水',py:'shuǐ',words:'水果 开水 喝水'},{ch:'火',py:'huǒ',words:'火车 火光 大火'},
+      {ch:'山',py:'shān',words:'上山 大山 山水'},{ch:'石',py:'shí',words:'石头 石子 小石'},
+      {ch:'田',py:'tián',words:'田地 水田 种田'},{ch:'天',py:'tiān',words:'天空 天气 蓝天'},
+      {ch:'地',py:'dì',words:'地方 大地 土地'},{ch:'木',py:'mù',words:'木头 树木 木马'},
+      {ch:'花',py:'huā',words:'花朵 开花 小花'},{ch:'草',py:'cǎo',words:'小草 青草 草地'},
+      {ch:'虫',py:'chóng',words:'小虫 毛虫 虫子'},{ch:'鸟',py:'niǎo',words:'小鸟 飞鸟 鸟儿'},
+      {ch:'马',py:'mǎ',words:'小马 马儿 骑马'},{ch:'鱼',py:'yú',words:'小鱼 捕鱼 金鱼'},
+      {ch:'云',py:'yún',words:'白云 云朵 乌云'},{ch:'雨',py:'yǔ',words:'下雨 雨水 暴雨'},
+      {ch:'风',py:'fēng',words:'大风 风景 刮风'},{ch:'光',py:'guāng',words:'阳光 光明 发光'},
+      {ch:'心',py:'xīn',words:'开心 心里 用心'},{ch:'书',py:'shū',words:'看书 书本 读书'}
+    ],
+    match: [
+      {emoji:'☀️',ch:'日'},{emoji:'🌙',ch:'月'},{emoji:'💧',ch:'水'},
+      {emoji:'🔥',ch:'火'},{emoji:'🌳',ch:'木'},{emoji:'⛰️',ch:'山'},
+      {emoji:'👁️',ch:'目'},{emoji:'✋',ch:'手'},{emoji:'👄',ch:'口'},{emoji:'👤',ch:'人'}
+    ]
+  },
+  books: {
+    chinese: [
+      {
+        title:'小猫钓鱼',
+        text:'小猫和妈妈一起去钓鱼。一只蜻蜓飞过来，小猫去捉蜻蜓，没捉到。一只蝴蝶飞过来，小猫去捉蝴蝶，也没捉到。妈妈已经钓到了大鱼。小猫专心钓鱼，终于钓到了一条大鱼！',
+        q:'小猫最后钓到鱼了吗？',
+        ans:'钓到了！小猫专心钓鱼后钓到了一条大鱼。'
+      },
+      {
+        title:'小马过河',
+        text:'小马要过河。松鼠说水很深，会淹死的。老牛说水很浅，才到小腿。小马不知道该听谁的，回家问妈妈。妈妈说："你自己试试就知道了。"小马过了河，水不深也不浅。',
+        q:'小马最后是怎么过河的？',
+        ans:'小马自己试了试，发现水不深也不浅，就过去了。'
+      },
+      {
+        title:'龟兔赛跑',
+        text:'兔子和乌龟赛跑。兔子跑得快，跑到一半就睡觉了。乌龟爬得慢，但一直没停下来。等兔子醒来，乌龟已经到了终点。乌龟赢了！',
+        q:'谁赢了比赛？为什么？',
+        ans:'乌龟赢了，因为乌龟一直没停下来，而兔子在半路睡着了。'
+      }
+    ],
+    english: [
+      {
+        title:'The Cat',
+        en:'I have a cat. The cat is small. The cat is black. The cat likes fish. The cat can jump. I love my cat.',
+        zh:'我有一只猫。猫很小。猫是黑色的。猫喜欢鱼。猫会跳。我爱我的猫。',
+        q:'What does the cat like?',
+        ans:'Fish (鱼)'
+      },
+      {
+        title:'The Sun',
+        en:'The sun is up. The sun is yellow. The sun is hot. The sun gives light. I like the sun. The sun makes me happy.',
+        zh:'太阳升起来了。太阳是黄色的。太阳很热。太阳发光。我喜欢太阳。太阳让我开心。',
+        q:'What color is the sun?',
+        ans:'Yellow (黄色)'
+      },
+      {
+        title:'My Family',
+        en:'This is my mom. This is my dad. This is my sister. We play together. We eat together. I love my family.',
+        zh:'这是我的妈妈。这是我的爸爸。这是我的姐姐。我们一起玩。我们一起吃饭。我爱我的家人。',
+        q:'How many people in the story?',
+        ans:'Four people (四口人)'
+      }
+    ]
+  },
+  science: [
+    {t:'恐龙',emoji:'🦕',text:'恐龙生活在很久很久以前，它们是巨大的爬行动物。有些恐龙吃草，有些吃肉。最厉害的恐龙叫霸王龙！',q:'最厉害的恐龙叫什么？',a:'霸王龙'},
+    {t:'彩虹',emoji:'🌈',text:'彩虹出现在雨后。阳光穿过空气中的小水珠，就会变成七种颜色的彩虹，像一座彩色大桥！',q:'彩虹有几种颜色？',a:'七种'},
+    {t:'月亮',emoji:'🌙',text:'月亮是地球的好朋友。月亮自己不发光，是太阳照亮了它。月亮每天看起来不一样，有圆有缺。',q:'月亮自己会发光吗？',a:'不会，是太阳照亮的'},
+    {t:'蜜蜂',emoji:'🐝',text:'蜜蜂是勤劳的小昆虫。它们采花蜜，做蜂蜜。蜜蜂跳"8"字舞来告诉同伴花在哪里。',q:'蜜蜂怎么告诉同伴花在哪里？',a:'跳8字舞'},
+    {t:'种子',emoji:'🌱',text:'种子种到土里，浇上水，晒太阳，就会发芽长大，变成美丽的花朵或高大的树。',q:'种子发芽需要什么？',a:'水、土壤和阳光'},
+    {t:'蝴蝶',emoji:'🦋',text:'蝴蝶小时候是毛毛虫。它吃饱后结成蛹，过一段时间就变成美丽的蝴蝶飞出来了！',q:'蝴蝶小时候是什么？',a:'毛毛虫'},
+    {t:'雪花',emoji:'❄️',text:'雪花是天上掉下来的小冰晶。每片雪花都有六个角，而且没有两片完全一样的雪花！',q:'雪花有几个角？',a:'六个角'},
+    {t:'火山',emoji:'🌋',text:'火山是会喷火的山。地下很热很热，岩浆喷出来就是火山爆发。火山灰能让土地变得很肥沃。',q:'火山喷出来的是什么？',a:'岩浆'},
+    {t:'海洋',emoji:'🌊',text:'海洋是地球上最大的水面。海水是咸的。海洋里住着鱼、鲸鱼、海豚等很多动物。',q:'海水是咸的还是淡的？',a:'咸的'},
+    {t:'蜘蛛',emoji:'🕸️',text:'蜘蛛不是昆虫，它有八条腿。蜘蛛会吐丝织网，用网来捉小虫子吃。',q:'蜘蛛有几条腿？',a:'八条'}
+  ],
+  rewards: [
+    {id:'r1',name:'看动画片20分钟',emoji:'📺',costPlants:2,costStars:3},
+    {id:'r2',name:'奖励5元钱',emoji:'💰',costPlants:4,costStars:5},
+    {id:'r3',name:'一起拼搭磁力片',emoji:'🧩',costPlants:6,costStars:7},
+    {id:'r4',name:'游乐场玩1次',emoji:'🎠',costPlants:8,costStars:10},
+    {id:'r5',name:'50元以内玩具一个',emoji:'🎁',costPlants:12,costStars:15}
+  ],
+  gardenDecos: [
+    {id:'plant',emoji:'🌻',name:'种植物',costSun:20,countAsPlant:true},
+    {id:'sun',emoji:'☀️',name:'挂阳光',costSun:15,countAsPlant:false},
+    {id:'star',emoji:'⭐',name:'撒星星',costSun:0,costStars:2,countAsPlant:false}
+  ],
+  plants: [
+    {id:'sunflower',emoji:'🌻',name:'向日葵',cost:30},
+    {id:'rose',emoji:'🌹',name:'玫瑰花',cost:50},
+    {id:'bush',emoji:'💐',name:'小花丛',cost:80},
+    {id:'tree',emoji:'🌳',name:'小树',cost:120},
+    {id:'mushroom',emoji:'🍄',name:'小蘑菇',cost:150}
+  ],
+  petClothes: [
+    {id:'hat',emoji:'🎩',name:'礼帽',cost:30},
+    {id:'scarf',emoji:'🧣',name:'围巾',cost:40},
+    {id:'bow',emoji:'🎀',name:'蝴蝶结',cost:50},
+    {id:'glasses',emoji:'👓',name:'眼镜',cost:60}
+  ],
+  encourages: [
+    '你真棒！继续加油！🌟','太厉害了！你是小天才！🎉','哇！你又完成了一个任务！👏',
+    '布鲁伊说：你是最棒的！🐾','宾果说：我们一起加油！🐕','坚持就是胜利！💪',
+    '每一天都在进步！📈','你比昨天更厉害了！😊','妈妈说：你真是好孩子！❤️',
+    '爸爸说：太了不起了！😎'
+  ]
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let S = {};
+
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function defaultState(){
+  return {
+    date: todayStr(),
+    sun: 0, stars: 0, plants: 0,
+    garden: [],
+    pet: {name:'小猫咪',hunger:80,clean:80,mood:80,clothes:[],equippedClothes:[]},
+    tasks: {
+      english:{nursery:false,oral:false,words:false},
+      thinking:{findDiff:false,count:false,shape:false,sort:false,math:false},
+      literacy:{sixChars:false,todayChar:false,match:false,stroke:false},
+      habits:{brushAM:null,brushPM:null,toys:null,manners:null},
+      books:{chinese:false,english:false},
+      science:false
+    },
+    rewards: {},
+    errors: [],
+    todayChars: [],
+    charProgress: {},
+    habitsDone: false,
+    bonusClaimed: {}
+  };
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem('bluey_kids_app');
+    if(raw){
+      S = JSON.parse(raw);
+      // Daily reset
+      if(S.date !== todayStr()){
+        const old = S;
+        S = defaultState();
+        // Keep persistent data
+        S.sun = old.sun || 0;
+        S.stars = old.stars || 0;
+        S.plants = old.plants || 0;
+        S.garden = old.garden || [];
+        S.pet = old.pet || defaultState().pet;
+      if(!S.pet.equippedClothes) S.pet.equippedClothes = [];
+        S.errors = old.errors || [];
+        S.charProgress = old.charProgress || {};
+      }
+    } else {
+      S = defaultState();
+    }
+  } catch(e){
+    S = defaultState();
+  }
+  // Ensure today's chars
+  if(!S.todayChars || S.todayChars.length === 0){
+    pickTodayChars();
+  }
+  // Decay pet stats
+  decayPet();
+  saveState();
+}
+
+function saveState(){
+  try{ localStorage.setItem('bluey_kids_app', JSON.stringify(S)); }catch(e){}
+}
+
+function pickTodayChars(){
+  const pool = [...DATA.literacy.chars].sort(()=>Math.random()-0.5);
+  S.todayChars = pool.slice(0,6).map(c=>({...c,known:null}));
+  S.tasks.literacy.sixChars = false;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+function speak(text, lang){
+  if(!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang || 'zh-CN';
+  u.rate = 0.85; u.pitch = 1.3;
+  // Try female/child voice
+  const voices = speechSynthesis.getVoices();
+  const v = voices.find(v=>v.lang===(lang||'zh-CN') && /female|女|mei/i.test(v.name))
+         || voices.find(v=>v.lang===(lang||'zh-CN'));
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+function speakEn(text){ speak(text, 'en-US'); }
+function speakZh(text){ speak(text, 'zh-CN'); }
+
+let toastTimer;
+function toast(msg, emoji){
+  const el = document.getElementById('toast');
+  el.innerHTML = (emoji?'<span class="emoji">'+emoji+'</span>':'') + msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 1800);
+}
+
+function addSun(n){
+  S.sun += n; saveState(); updateStats();
+}
+function addStars(n){
+  S.stars += n; saveState(); updateStats();
+}
+function addError(item){
+  S.errors.push({...item, id:'err_'+Date.now(), mastered:false});
+  saveState(); updateErrBadge();
+}
+function updateErrBadge(){
+  const btn = document.getElementById('errNavBtn');
+  const count = S.errors.filter(e=>!e.mastered).length;
+  if(count>0){
+    btn.classList.add('err-badge');
+    btn.setAttribute('data-count', count);
+  } else {
+    btn.classList.remove('err-badge');
+    btn.removeAttribute('data-count');
+  }
+}
+
+function completeTask(module, task){
+  if(!S.tasks[module]) S.tasks[module] = {};
+  if(S.tasks[module][task]) return false; // Already done
+  S.tasks[module][task] = true;
+  addSun(30); addStars(1);
+  // Check module bonus
+  checkModuleBonus(module);
+  saveState();
+  return true;
+}
+
+function checkModuleBonus(module){
+  if(S.bonusClaimed[module+'_'+S.date]) return;
+  let allDone = false;
+  const t = S.tasks[module];
+  switch(module){
+    case 'english': allDone = t.nursery && t.oral && t.words; break;
+    case 'thinking': allDone = t.findDiff && t.count && t.shape && t.sort && t.math; break;
+    case 'literacy': allDone = t.sixChars && t.todayChar && t.match && t.stroke; break;
+    case 'habits': allDone = t.brushAM==='yes' && t.brushPM==='yes' && t.toys==='yes' && t.manners==='yes'; break;
+    case 'books': allDone = t.chinese && t.english; break;
+    case 'science': allDone = t === true; break;
+  }
+  if(allDone){
+    S.bonusClaimed[module+'_'+S.date] = true;
+    addSun(50);
+    toast(moduleName(module)+'全部完成！额外奖励 50 阳光！🎉','🎁');
+  }
+}
+
+function moduleName(m){
+  return {garden:'花园',english:'英语',thinking:'思维',literacy:'识字',habits:'习惯',books:'绘本',science:'科普',pet:'宠物',errors:'错题'}[m]||m;
+}
+
+function updateStats(){
+  const gardenEl = document.getElementById('gardenStats');
+  if(gardenEl){
+    gardenEl.innerHTML = 
+      '<div class="stat-pill">☀️ <span class="num">'+S.sun+'</span></div>'+
+      '<div class="stat-pill">⭐ <span class="num">'+S.stars+'</span></div>'+
+      '<div class="stat-pill">🌻 <span class="num">'+S.plants+'</span></div>';
+  }
+}
+
+function decayPet(){
+  // Simple time-based decay: reduce stats by a small amount each session
+  const now = Date.now();
+  const last = S.pet.lastUpdate || now;
+  const hours = (now - last) / (1000*60*60);
+  if(hours > 0.5){
+    const decay = Math.floor(hours * 3);
+    S.pet.hunger = Math.max(0, S.pet.hunger - decay);
+    S.pet.clean = Math.max(0, S.pet.clean - decay);
+    S.pet.mood = Math.max(0, S.pet.mood - decay);
+    S.pet.lastUpdate = now;
+  }
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function showModule(id){
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.module === id);
+  });
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.toggle('active', p.id === 'panel_'+id);
+  });
+  const area = document.getElementById('contentArea');
+  // Render the panel
+  area.scrollTop = 0;
+  renderModule(id);
+}
+
+function renderModule(id){
+  const area = document.getElementById('contentArea');
+  area.innerHTML = '';
+  const panel = document.createElement('div');
+  panel.className = 'panel active';
+  panel.id = 'panel_'+id;
+  area.appendChild(panel);
+  
+  const renderers = {
+    garden: renderGarden,
+    english: renderEnglish,
+    thinking: renderThinking,
+    literacy: renderLiteracy,
+    habits: renderHabits,
+    books: renderBooks,
+    science: renderScience,
+    pet: renderPet,
+    errors: renderErrors
+  };
+  if(renderers[id]) renderers[id](panel);
+}
+
+/* ============================================================
+   MODULE: GARDEN (HOME)
+   ============================================================ */
+function renderGarden(p){
+  p.innerHTML = `
+    <div class="status-bar" id="gardenStats"></div>
+    <div class="char-row">
+      <div class="char-avatar ca1" onclick="toast('布鲁伊','🐾')">🐕<div class="nm">布鲁伊</div></div>
+      <div class="char-avatar ca2" onclick="toast('宾果','🐕')">🐕<div class="nm">宾果</div></div>
+      <div class="char-avatar ca3" onclick="toast('爸爸','😎')">👨<div class="nm">爸爸</div></div>
+      <div class="char-avatar ca4" onclick="toast('妈妈','❤️')">👩<div class="nm">妈妈</div></div>
+    </div>
+    <div class="card">
+      <h3>🌿 我的花园·布置区</h3>
+      <div class="garden-plot" id="gardenPlot"></div>
+      <div class="action-row">
+        <button class="btn btn-primary btn-sm" onclick="gardenDecor('plant')">🌻种植物<br><small>☀️20</small></button>
+        <button class="btn btn-primary btn-sm" onclick="gardenDecor('sun')">☀️挂阳光<br><small>☀️15</small></button>
+        <button class="btn btn-primary btn-sm" onclick="gardenDecor('star')">⭐撒星星<br><small>⭐2</small></button>
+        <button class="btn btn-red btn-sm" onclick="clearGarden()">🧹清空</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🛒 植物商店</h3>
+      <div class="sub">用阳光兑换植物，种到花园里</div>
+      <div class="shop-grid" id="plantShop"></div>
+    </div>
+    <div class="card">
+      <h3>🎁 奖励中心</h3>
+      <div class="sub">用植物和星星兑换奖励</div>
+      <div id="rewardCenter"></div>
+    </div>
+  `;
+  updateStats();
+  renderGardenPlot();
+  renderPlantShop();
+  renderRewards();
+}
+
+function renderGardenPlot(){
+  const el = document.getElementById('gardenPlot');
+  if(!el) return;
+  if(S.garden.length === 0){
+    el.innerHTML = '<div class="garden-empty">花园还是空的，来布置一下吧！🌱</div>';
+    return;
+  }
+  el.innerHTML = S.garden.map((g,i)=>`<span class="garden-item" style="animation-delay:${i*0.05}s">${g.emoji}</span>`).join('');
+}
+
+function gardenDecor(type){
+  const deco = DATA.gardenDecos.find(d=>d.id===type);
+  if(!deco) return;
+  if(deco.costStars && S.stars < deco.costStars){
+    toast('星星不足！需要 '+deco.costStars+' ⭐','⭐'); return;
+  }
+  if(deco.costSun && S.sun < deco.costSun){
+    toast('阳光不足！需要 '+deco.costSun+' ☀️','☀️'); return;
+  }
+  if(deco.costStars) S.stars -= deco.costStars;
+  if(deco.costSun) S.sun -= deco.costSun;
+  S.garden.push({emoji:deco.emoji, type:type});
+  if(deco.countAsPlant) S.plants++;
+  saveState(); updateStats(); renderGardenPlot();
+  toast('布置成功！'+deco.emoji, '✨');
+}
+
+function clearGarden(){
+  showModal('清空花园','确定要清空花园里所有装饰吗？<br>植物数量也会减少。', ()=>{
+    const plantCount = S.garden.filter(g=>g.type==='plant' || g.type==='sunflower' || g.type==='rose' || g.type==='bush' || g.type==='tree' || g.type==='mushroom').length;
+    S.plants = Math.max(0, S.plants - plantCount);
+    S.garden = [];
+    saveState(); updateStats(); renderGardenPlot();
+    toast('花园已清空','🧹');
+  });
+}
+
+function renderPlantShop(){
+  const el = document.getElementById('plantShop');
+  if(!el) return;
+  el.innerHTML = DATA.plants.map(p=>{
+    const can = S.sun >= p.cost;
+    return `<div class="shop-item ${can?'':'disabled'}" onclick="${can?`buyPlant('${p.id}')`:''}">
+      <span class="emoji">${p.emoji}</span>
+      <div class="nm">${p.name}</div>
+      <div class="cost">☀️ ${p.cost}</div>
+    </div>`;
+  }).join('');
+}
+
+function buyPlant(id){
+  const plant = DATA.plants.find(p=>p.id===id);
+  if(!plant) return;
+  if(S.sun < plant.cost){ toast('阳光不足！','☀️'); return; }
+  S.sun -= plant.cost;
+  S.garden.push({emoji:plant.emoji, type:id});
+  S.plants++;
+  saveState(); updateStats(); renderGardenPlot(); renderPlantShop();
+  toast('种下了一棵'+plant.name+'！'+plant.emoji, '🌱');
+}
+
+function renderRewards(){
+  const el = document.getElementById('rewardCenter');
+  if(!el) return;
+  el.innerHTML = DATA.rewards.map(r=>{
+    const claimed = S.rewards[r.id+'_'+S.date];
+    const canClaim = S.plants >= r.costPlants && S.stars >= r.costStars;
+    return `<div class="reward-item ${claimed?'claimed':''}">
+      <span style="font-size:24px">${r.emoji}</span>
+      <div class="info">
+        <div class="nm">${r.name}</div>
+        <div class="cost">需要 🌻${r.costPlants} ⭐${r.costStars}</div>
+      </div>
+      <button class="btn ${claimed?'btn-green':(canClaim?'btn-primary':'btn-outline')} btn-sm" 
+        ${claimed||!canClaim?'disabled':''} 
+        onclick="claimReward('${r.id}')">${claimed?'已领取':'领取'}</button>
+    </div>`;
+  }).join('');
+}
+
+function claimReward(id){
+  const r = DATA.rewards.find(x=>x.id===id);
+  if(!r) return;
+  if(S.rewards[id+'_'+S.date]){ toast('已经领取过了','📋'); return; }
+  if(S.plants < r.costPlants || S.stars < r.costStars){
+    toast('植物或星星不足！','😢'); return;
+  }
+  S.rewards[id+'_'+S.date] = true;
+  S.plants -= r.costPlants;
+  S.stars -= r.costStars;
+  saveState(); updateStats(); renderRewards();
+  showModal('🎉 领取奖励！', `<p style="font-size:18px;text-align:center">恭喜领取：<br><b>${r.emoji} ${r.name}</b></p><p style="text-align:center;color:#888">找爸爸妈妈来兑现吧！</p>`, null);
+}
+
+/* ============================================================
+   MODULE: ENGLISH
+   ============================================================ */
+let enIdx = {nursery:0, oral:0, words:0};
+let recorder = null;
+let audioChunks = [];
+let recTarget = null;
+
+function renderEnglish(p){
+  p.innerHTML = `
+    <div class="status-bar" id="gardenStats"></div>
+    <div class="task-card ${S.tasks.english.nursery?'done':''}" id="task_en_nursery">
+      <div class="head"><h3>🎵 儿歌磨耳朵</h3>${S.tasks.english.nursery?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="en_nursery_area"></div>
+    </div>
+    <div class="task-card ${S.tasks.english.oral?'done':''}" id="task_en_oral">
+      <div class="head"><h3>🗣️ 生活口语·动物园</h3>${S.tasks.english.oral?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="en_oral_area"></div>
+    </div>
+    <div class="task-card ${S.tasks.english.words?'done':''}" id="task_en_words">
+      <div class="head"><h3>🔤 单词小侦探</h3>${S.tasks.english.words?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="en_words_area"></div>
+    </div>
+  `;
+  updateStats();
+  renderEnNursery();
+  renderEnOral();
+  renderEnWords();
+}
+
+function renderEnNursery(){
+  const el = document.getElementById('en_nursery_area');
+  if(!el) return;
+  const item = DATA.english.nursery[enIdx.nursery % DATA.english.nursery.length];
+  el.innerHTML = `
+    <div class="question-box">
+      <div style="font-size:18px;font-weight:bold">${item.en}</div>
+      <div class="translate">${item.zh}</div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-blue btn-sm" onclick="speakEn('${item.en.replace(/'/g,"\\'")}')">🔊 朗读</button>
+      <button class="btn btn-green btn-sm" onclick="startRec('nursery')">🎙️ 录音跟读</button>
+      <button class="btn btn-red btn-sm" onclick="stopRec()" id="stopRecBtn" style="display:none">⏹️ 停止</button>
+      <button class="btn btn-purple btn-sm" onclick="enNext('nursery')">🔄 换一题</button>
+    </div>
+    <div class="rec-indicator" id="recInd_nursery"><span class="rec-dot"></span>录音中...</div>
+    <div id="recResult_nursery"></div>
+    ${!S.tasks.english.nursery?`<button class="btn btn-green btn-lg" style="margin-top:8px" onclick="finishEnTask('nursery')">✅ 标记完成</button>`:''}
+  `;
+}
+
+function renderEnOral(){
+  const el = document.getElementById('en_oral_area');
+  if(!el) return;
+  const item = DATA.english.oral[enIdx.oral % DATA.english.oral.length];
+  el.innerHTML = `
+    <div class="question-box">
+      <div style="font-size:18px;font-weight:bold">${item.en}</div>
+      <div class="translate">${item.zh}</div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-blue btn-sm" onclick="speakEn('${item.en.replace(/'/g,"\\'")}')">🔊 朗读</button>
+      <button class="btn btn-green btn-sm" onclick="startRec('oral')">🎙️ 录音跟读</button>
+      <button class="btn btn-red btn-sm" onclick="stopRec()" id="stopRecBtn_oral" style="display:none">⏹️ 停止</button>
+      <button class="btn btn-purple btn-sm" onclick="enNext('oral')">🔄 换一题</button>
+    </div>
+    <div class="rec-indicator" id="recInd_oral"><span class="rec-dot"></span>录音中...</div>
+    <div id="recResult_oral"></div>
+    ${!S.tasks.english.oral?`<button class="btn btn-green btn-lg" style="margin-top:8px" onclick="finishEnTask('oral')">✅ 标记完成</button>`:''}
+  `;
+}
+
+function renderEnWords(){
+  const el = document.getElementById('en_words_area');
+  if(!el) return;
+  const item = DATA.english.words[enIdx.words % DATA.english.words.length];
+  const opts = [...item.opts].sort(()=>Math.random()-0.5);
+  el.innerHTML = `
+    <div class="question-box">
+      <div class="big-emoji">${item.emoji}</div>
+      <div style="font-size:13px;color:#888">选对应的英文单词</div>
+    </div>
+    <div class="options-row" id="enWordOpts">
+      ${opts.map(o=>`<button class="opt-btn" onclick="enWordAns('${o}','${item.en}')">${o}</button>`).join('')}
+    </div>
+    <div class="answer-feedback" id="enWordFb"></div>
+    <div class="action-row">
+      <button class="btn btn-blue btn-sm" onclick="speakEn('${item.en}')">🔊 听答案</button>
+      <button class="btn btn-purple btn-sm" onclick="enNext('words')">🔄 换一题</button>
+    </div>
+    ${!S.tasks.english.words?`<button class="btn btn-green btn-lg" style="margin-top:8px" onclick="finishEnTask('words')">✅ 标记完成</button>`:''}
+  `;
+}
+
+function enNext(type){
+  enIdx[type]++;
+  if(type==='nursery') renderEnNursery();
+  else if(type==='oral') renderEnOral();
+  else if(type==='words') renderEnWords();
+}
+
+function enWordAns(ans, correct){
+  const fb = document.getElementById('enWordFb');
+  if(ans === correct){
+    fb.innerHTML = '✅ 答对了！太棒了！';
+    fb.className = 'answer-feedback ok';
+    speakEn(correct);
+  } else {
+    fb.innerHTML = '❌ 答错了，正确答案是 "'+correct+'"';
+    fb.className = 'answer-feedback no';
+    addError({q:DATA.english.words[enIdx.words % DATA.english.words.length].emoji+' = ?',a:correct,cat:'英语单词',tag:'en'});
+    setTimeout(()=>{speakEn(correct);},500);
+  }
+  document.querySelectorAll('#enWordOpts .opt-btn').forEach(b=>{
+    b.style.pointerEvents = 'none';
+    if(b.textContent === correct) b.classList.add('correct');
+    else if(b.textContent === ans) b.classList.add('wrong');
+  });
+}
+
+function finishEnTask(task){
+  if(completeTask('english', task)){
+    toast('完成任务！+30☀️ +1⭐','🎉');
+    document.getElementById('task_en_'+task).classList.add('done');
+    document.getElementById('task_en_'+task).querySelector('.head').innerHTML += '<span class="done-badge">已完成 ✓</span>';
+    // Re-render to hide button
+    if(task==='nursery') renderEnNursery();
+    else if(task==='oral') renderEnOral();
+    else if(task==='words') renderEnWords();
+  }
+}
+
+/* Recording */
+async function startRec(target){
+  recTarget = target;
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    audioChunks = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = e => { if(e.data.size>0) audioChunks.push(e.data); };
+    recorder.onstop = ()=>{
+      const blob = new Blob(audioChunks, {type:'audio/webm'});
+      const url = URL.createObjectURL(blob);
+      const el = document.getElementById('recResult_'+target);
+      if(el) el.innerHTML = `<audio controls src="${url}" class="audio-player"></audio><br><button class="btn btn-blue btn-sm" onclick="startRec('${target}')">🔄 重新录音</button>`;
+      stream.getTracks().forEach(t=>t.stop());
+    };
+    recorder.start();
+    document.getElementById('recInd_'+target)?.classList.add('active');
+    const stopBtn = target==='nursery' ? document.getElementById('stopRecBtn') : document.getElementById('stopRecBtn_oral');
+    if(stopBtn) stopBtn.style.display = '';
+  } catch(e){
+    toast('无法访问麦克风','🎤');
+  }
+}
+
+function stopRec(){
+  if(recorder && recorder.state === 'recording'){
+    recorder.stop();
+    document.querySelectorAll('.rec-indicator').forEach(el=>el.classList.remove('active'));
+    document.querySelectorAll('[id^="stopRecBtn"]').forEach(el=>el.style.display='none');
+  }
+}
+
+/* ============================================================
+   MODULE: THINKING
+   ============================================================ */
+let thinkIdx = {findDiff:0, count:0, shape:0, math:0, mathType:'add'};
+let sortSelected = null;
+let sortPlaced = {};
+
+function renderThinking(p){
+  p.innerHTML = `
+    <div class="status-bar" id="gardenStats"></div>
+    <div class="task-card ${S.tasks.thinking.findDiff?'done':''}">
+      <div class="head"><h3>🔍 找不同</h3>${S.tasks.thinking.findDiff?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="th_findDiff"></div>
+    </div>
+    <div class="task-card ${S.tasks.thinking.count?'done':''}">
+      <div class="head"><h3>🔢 数一数，分一分</h3>${S.tasks.thinking.count?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="th_count"></div>
+    </div>
+    <div class="task-card ${S.tasks.thinking.shape?'done':''}">
+      <div class="head"><h3>⭕ 形状捉迷藏</h3>${S.tasks.thinking.shape?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="th_shape"></div>
+    </div>
+    <div class="task-card ${S.tasks.thinking.sort?'done':''}">
+      <div class="head"><h3>🗃️ 分类收纳</h3>${S.tasks.thinking.sort?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="th_sort"></div>
+    </div>
+    <div class="task-card ${S.tasks.thinking.math?'done':''}">
+      <div class="head"><h3>➕ 数与量的关系</h3>${S.tasks.thinking.math?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="th_math"></div>
+    </div>
+  `;
+  updateStats();
+  renderFindDiff();
+  renderCount();
+  renderShape();
+  renderSort();
+  renderMath();
+}
+
+function renderFindDiff(){
+  const el = document.getElementById('th_findDiff');
+  if(!el) return;
+  const item = DATA.thinking.findDiff[thinkIdx.findDiff % DATA.thinking.findDiff.length];
+  el.innerHTML = `
+    <div class="sub">找找哪个跟其他不一样？</div>
+    <div class="options-row" id="fdOpts">
+      ${item.row.map((e,i)=>`<button class="opt-btn" style="font-size:24px;padding:12px 16px" onclick="findDiffAns(${i})">${e}</button>`).join('')}
+    </div>
+    <div class="answer-feedback" id="fdFb"></div>
+    <div class="action-row">
+      <button class="btn btn-purple btn-sm" onclick="thinkIdx.findDiff++;renderFindDiff()">🔄 换一题</button>
+      ${!S.tasks.thinking.findDiff?'<button class="btn btn-green btn-sm" onclick="finishThinkTask(\'findDiff\')">✅ 完成</button>':''}
+    </div>
+  `;
+}
+
+function findDiffAns(i){
+  const item = DATA.thinking.findDiff[thinkIdx.findDiff % DATA.thinking.findDiff.length];
+  const fb = document.getElementById('fdFb');
+  if(i === item.diff){
+    fb.innerHTML='✅ 找到了！真聪明！'; fb.className='answer-feedback ok';
+    speakZh('答对了！你真棒！');
+  } else {
+    fb.innerHTML='❌ 不对哦，再看看～'; fb.className='answer-feedback no';
+    addError({q:'找不同：'+item.row.join(' '),a:item.row[item.diff],cat:'找不同',tag:'think'});
+  }
+  document.querySelectorAll('#fdOpts .opt-btn').forEach((b,idx)=>{
+    b.style.pointerEvents='none';
+    if(idx===item.diff) b.classList.add('correct');
+    else if(idx===i) b.classList.add('wrong');
+  });
+}
+
+function renderCount(){
+  const el = document.getElementById('th_count');
+  if(!el) return;
+  const item = DATA.thinking.count[thinkIdx.count % DATA.thinking.count.length];
+  const emojis = Array(item.n).fill(item.emoji).join(' ');
+  const opts = [item.n-1,item.n,item.n+1,Math.max(0,item.n+2)].sort(()=>Math.random()-0.5);
+  el.innerHTML = `
+    <div class="question-box"><div style="font-size:20px">${emojis}</div><div style="font-size:13px;color:#888">数一数有几个？</div></div>
+    <div class="options-row" id="cntOpts">
+      ${opts.map(o=>`<button class="opt-btn" style="font-size:20px" onclick="countAns(${o},${item.n})">${o}</button>`).join('')}
+    </div>
+    <div class="answer-feedback" id="cntFb"></div>
+    <div class="action-row">
+      <button class="btn btn-purple btn-sm" onclick="thinkIdx.count++;renderCount()">🔄 换一题</button>
+      ${!S.tasks.thinking.count?'<button class="btn btn-green btn-sm" onclick="finishThinkTask(\'count\')">✅ 完成</button>':''}
+    </div>
+  `;
+}
+
+function countAns(ans, correct){
+  const fb = document.getElementById('cntFb');
+  if(ans === correct){
+    fb.innerHTML='✅ 数对了！'+correct+'个！'; fb.className='answer-feedback ok';
+    speakZh('答对了！一共'+correct+'个！');
+  } else {
+    fb.innerHTML='❌ 再数数看～正确答案是 '+correct+' 个'; fb.className='answer-feedback no';
+    addError({q:'数一数：'+Array(correct).fill(DATA.thinking.count[thinkIdx.count%DATA.thinking.count.length].emoji).join(' '),a:correct+'个',cat:'数一数',tag:'think'});
+  }
+  document.querySelectorAll('#cntOpts .opt-btn').forEach(b=>{
+    b.style.pointerEvents='none';
+    if(parseInt(b.textContent)===correct) b.classList.add('correct');
+    else if(parseInt(b.textContent)===ans) b.classList.add('wrong');
+  });
+}
+
+function renderShape(){
+  const el = document.getElementById('th_shape');
+  if(!el) return;
+  const item = DATA.thinking.shapes[thinkIdx.shape % DATA.thinking.shapes.length];
+  el.innerHTML = `
+    <div class="question-box"><div class="big-emoji">${item.emoji}</div><div style="font-size:13px;color:#888">这是什么形状？</div></div>
+    <div class="options-row" id="shOpts">
+      ${item.opts.map(o=>`<button class="opt-btn" onclick="shapeAns('${o}','${item.name}')">${o}</button>`).join('')}
+    </div>
+    <div class="answer-feedback" id="shFb"></div>
+    <div class="action-row">
+      <button class="btn btn-purple btn-sm" onclick="thinkIdx.shape++;renderShape()">🔄 换一题</button>
+      ${!S.tasks.thinking.shape?'<button class="btn btn-green btn-sm" onclick="finishThinkTask(\'shape\')">✅ 完成</button>':''}
+    </div>
+  `;
+}
+
+function shapeAns(ans, correct){
+  const fb = document.getElementById('shFb');
+  if(ans === correct){
+    fb.innerHTML='✅ 答对了！'; fb.className='answer-feedback ok';
+    speakZh('答对了！这是'+correct);
+  } else {
+    fb.innerHTML='❌ 不对哦，这是 '+correct; fb.className='answer-feedback no';
+    addError({q:'形状：'+correct, a:correct, cat:'形状', tag:'think'});
+  }
+  document.querySelectorAll('#shOpts .opt-btn').forEach(b=>{
+    b.style.pointerEvents='none';
+    if(b.textContent===correct) b.classList.add('correct');
+    else if(b.textContent===ans) b.classList.add('wrong');
+  });
+}
+
+function renderSort(){
+  const el = document.getElementById('th_sort');
+  if(!el) return;
+  sortSelected = null;
+  sortPlaced = {};
+  const items = [...DATA.thinking.sort].sort(()=>Math.random()-0.5).slice(0,8);
+  el.innerHTML = `
+    <div class="sub">点选物品，再点对应的分类盒子</div>
+    <div class="sort-items" id="sortItems">
+      ${items.map((it,i)=>`<div class="sort-item" data-idx="${i}" data-cat="${it.cat}" onclick="sortPick(${i})">${it.emoji}</div>`).join('')}
+    </div>
+    <div class="sort-boxes" id="sortBoxes">
+      <div class="sort-box" data-cat="fruit" onclick="sortPlace('fruit')"><div class="title">🍎 水果</div><div class="items" id="sb_fruit"></div></div>
+      <div class="sort-box" data-cat="animal" onclick="sortPlace('animal')"><div class="title">🐱 动物</div><div class="items" id="sb_animal"></div></div>
+      <div class="sort-box" data-cat="vehicle" onclick="sortPlace('vehicle')"><div class="title">🚗 交通工具</div><div class="items" id="sb_vehicle"></div></div>
+    </div>
+    <div class="answer-feedback" id="sortFb"></div>
+    <div class="action-row">
+      <button class="btn btn-purple btn-sm" onclick="renderSort()">🔄 重新开始</button>
+      ${!S.tasks.thinking.sort?'<button class="btn btn-green btn-sm" onclick="finishThinkTask(\'sort\')">✅ 完成</button>':''}
+    </div>
+  `;
+  el._sortItems = items;
+}
+
+function sortPick(i){
+  const items = document.querySelectorAll('#sortItems .sort-item');
+  items.forEach(b=>b.classList.remove('selected'));
+  items[i].classList.add('selected');
+  sortSelected = i;
+  document.querySelectorAll('.sort-box').forEach(b=>b.classList.add('target'));
+}
+
+function sortPlace(cat){
+  if(sortSelected === null) return;
+  const items = document.getElementById('sortItems');
+  const item = items.children[sortSelected];
+  const itemData = el_sortItems()[sortSelected];
+  
+  if(itemData.cat === cat){
+    item.classList.add('placed');
+    item.style.opacity = '0.3';
+    document.getElementById('sb_'+cat).innerHTML += itemData.emoji + ' ';
+    sortPlaced[sortSelected] = cat;
+    document.getElementById('sortFb').innerHTML = '✅ 分对了！';
+    document.getElementById('sortFb').className = 'answer-feedback ok';
+    speakZh('分对了！');
+    if(Object.keys(sortPlaced).length >= el_sortItems().length){
+      document.getElementById('sortFb').innerHTML = '🎉 全部分类完成！';
+    }
+  } else {
+    document.getElementById('sortFb').innerHTML = '❌ 不对哦，再试试～';
+    document.getElementById('sortFb').className = 'answer-feedback no';
+    item.classList.add('wrong');
+    setTimeout(()=>item.classList.remove('wrong'),400);
+  }
+  sortSelected = null;
+  document.querySelectorAll('.sort-item').forEach(b=>b.classList.remove('selected'));
+  document.querySelectorAll('.sort-box').forEach(b=>b.classList.remove('target'));
+}
+
+function el_sortItems(){
+  const el = document.getElementById('th_sort');
+  return el ? el._sortItems : [];
+}
+
+function finishThinkTask(task){
+  if(completeTask('thinking', task)){
+    toast('完成任务！+30☀️ +1⭐','🎉');
+    renderThinking(document.getElementById('panel_thinking'));
+  }
+}
+
+/* Math */
+function renderMath(){
+  const el = document.getElementById('th_math');
+  if(!el) return;
+  const isAdd = thinkIdx.mathType === 'add';
+  const pool = isAdd ? DATA.thinking.mathAdd : DATA.thinking.mathSub;
+  const item = pool[thinkIdx.math % pool.length];
+  const result = isAdd ? item.a + item.b : item.a - item.b;
+  
+  let display;
+  if(isAdd){
+    const e1 = Array(item.a).fill('🍎').join('');
+    const e2 = Array(item.b).fill('🍎').join('');
+    display = `${e1} + ${e2} = ?`;
+  } else {
+    const e1 = Array(item.a).fill('🍎').join('');
+    const e2 = Array(item.b).fill('🍎').map(e=>`<span class="strike">${e}</span>`).join('');
+    display = `${e1} - ${e2} = ?`;
+  }
+  
+  const opts = [result, result+1, Math.max(0,result-1), result+2].sort(()=>Math.random()-0.5);
+  
+  el.innerHTML = `
+    <div class="sub">${isAdd?'加法':'减法'}（10以内）— ${isAdd?'加法堆叠，减法划掉':''}</div>
+    <div class="math-display"><div class="math-emoji">${display}</div></div>
+    <div class="options-row" id="mathOpts">
+      ${opts.map(o=>`<button class="opt-btn" style="font-size:20px" onclick="mathAns(${o},${result})">${o}</button>`).join('')}
+    </div>
+    <div class="answer-feedback" id="mathFb"></div>
+    <div class="action-row">
+      <button class="btn btn-blue btn-sm" onclick="speakZh('${item.a}${isAdd?'+':'-'}${item.b}=${result}')">🔊 听算式</button>
+      <button class="btn btn-purple btn-sm" onclick="thinkIdx.math++;renderMath()">🔄 换一题</button>
+      <button class="btn btn-outline btn-sm" onclick="thinkIdx.mathType=thinkIdx.mathType==='add'?'sub':'add';thinkIdx.math=0;renderMath()">${isAdd?'切换减法':'切换加法'}</button>
+      ${!S.tasks.thinking.math?'<button class="btn btn-green btn-sm" onclick="finishThinkTask(\'math\')">✅ 完成</button>':''}
+    </div>
+  `;
+  el._mathResult = result;
+}
+
+function mathAns(ans, correct){
+  const fb = document.getElementById('mathFb');
+  if(ans === correct){
+    fb.innerHTML='✅ 答对了！'+correct+'！'; fb.className='answer-feedback ok';
+    speakZh('答对了！答案是'+correct);
+  } else {
+    fb.innerHTML='❌ 答错了，正确答案是 '+correct; fb.className='answer-feedback no';
+    const isAdd = thinkIdx.mathType==='add';
+    const pool = isAdd?DATA.thinking.mathAdd:DATA.thinking.mathSub;
+    const item = pool[thinkIdx.math%pool.length];
+    addError({q:item.a+(isAdd?'+':'-')+item.b+'=?', a:correct, cat:'数与量', tag:'think'});
+  }
+  document.querySelectorAll('#mathOpts .opt-btn').forEach(b=>{
+    b.style.pointerEvents='none';
+    if(parseInt(b.textContent)===correct) b.classList.add('correct');
+    else if(parseInt(b.textContent)===ans) b.classList.add('wrong');
+  });
+}
+
+/* ============================================================
+   MODULE: LITERACY
+   ============================================================ */
+let litIdx = {match:0, todayChar:0};
+
+function renderLiteracy(p){
+  p.innerHTML = `
+    <div class="status-bar" id="gardenStats"></div>
+    <div class="task-card ${S.tasks.literacy.sixChars?'done':''}">
+      <div class="head"><h3>📋 今日6字</h3>${S.tasks.literacy.sixChars?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="lit_sixChars"></div>
+    </div>
+    <div class="task-card ${S.tasks.literacy.todayChar?'done':''}">
+      <div class="head"><h3>🔤 今日认字</h3>${S.tasks.literacy.todayChar?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="lit_todayChar"></div>
+    </div>
+    <div class="task-card ${S.tasks.literacy.match?'done':''}">
+      <div class="head"><h3>🖼️ 字图配对</h3>${S.tasks.literacy.match?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="lit_match"></div>
+    </div>
+    <div class="task-card ${S.tasks.literacy.stroke?'done':''}">
+      <div class="head"><h3>✍️ 笔顺描红</h3>${S.tasks.literacy.stroke?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="lit_stroke"></div>
+    </div>
+  `;
+  updateStats();
+  renderSixChars();
+  renderTodayChar();
+  renderMatch();
+  renderStroke();
+}
+
+function renderSixChars(){
+  const el = document.getElementById('lit_sixChars');
+  if(!el) return;
+  const allDone = S.todayChars.every(c=>c.known !== null);
+  el.innerHTML = `
+    <div class="sub">认识点绿色，不认识点红色，全部标记后自动完成</div>
+    <div class="char-grid">
+      ${S.todayChars.map((c,i)=>`
+        <div class="char-cell ${c.known===true?'known':c.known===false?'unknown':''}" onclick="speakZh('${c.ch}')">
+          <div class="ch">${c.ch}</div>
+          <div class="py">${c.py}</div>
+          <div class="st">${c.known===true?'✅认识':c.known===false?'❌不认识':'待标记'}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="action-row">
+      <button class="btn btn-green btn-sm" onclick="markChar(true)">✅ 都认识</button>
+      <button class="btn btn-red btn-sm" onclick="markChar(false)">❌ 不认识</button>
+      <button class="btn btn-purple btn-sm" onclick="pickTodayChars();renderSixChars();toast('已换6个新字','🔄')">🔄 换字</button>
+    </div>
+    ${allDone&&!S.tasks.literacy.sixChars?'<button class="btn btn-green btn-lg" style="margin-top:8px" onclick="finishLitTask(\'sixChars\')">✅ 标记完成</button>':''}
+  `;
+  // Auto-complete when all marked
+  if(allDone && !S.tasks.literacy.sixChars){
+    // Show button instead of auto
+  }
+}
+
+function markChar(known){
+  // Mark the next unmarked char
+  const idx = S.todayChars.findIndex(c=>c.known===null);
+  if(idx >= 0){
+    S.todayChars[idx].known = known;
+    S.charProgress[S.todayChars[idx].ch] = (S.charProgress[S.todayChars[idx].ch]||0) + (known?1:0);
+    saveState();
+    renderSixChars();
+    speakZh(S.todayChars[idx].ch);
+  }
+  // Check all done
+  if(S.todayChars.every(c=>c.known!==null) && !S.tasks.literacy.sixChars){
+    // Show complete button
+  }
+}
+
+function finishLitTask(task){
+  if(completeTask('literacy', task)){
+    toast('完成任务！+30☀️ +1⭐','🎉');
+    renderLiteracy(document.getElementById('panel_literacy'));
+  }
+}
+
+function renderTodayChar(){
+  const el = document.getElementById('lit_todayChar');
+  if(!el) return;
+  const c = S.todayChars[litIdx.todayChar % S.todayChars.length] || DATA.literacy.chars[0];
+  el.innerHTML = `
+    <div class="big-char-display">
+      <div class="big-char">${c.ch}</div>
+      <div class="big-py">${c.py}</div>
+      <div class="big-words">组词：${c.words}</div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-blue btn-sm" onclick="speakZh('${c.ch}')">🔊 朗读</button>
+      <button class="btn btn-purple btn-sm" onclick="litIdx.todayChar++;renderTodayChar()">🔄 换字</button>
+      ${!S.tasks.literacy.todayChar?'<button class="btn btn-green btn-sm" onclick="finishLitTask(\'todayChar\')">✅ 完成</button>':''}
+    </div>
+  `;
+}
+
+function renderMatch(){
+  const el = document.getElementById('lit_match');
+  if(!el) return;
+  const item = DATA.literacy.match[litIdx.match % DATA.literacy.match.length];
+  const allChars = DATA.literacy.chars.slice(0,10);
+  const opts = [item.ch, ...allChars.filter(c=>c.ch!==item.ch).sort(()=>Math.random()-0.5).slice(0,3).map(c=>c.ch)].sort(()=>Math.random()-0.5);
+  el.innerHTML = `
+    <div class="question-box"><div class="big-emoji">${item.emoji}</div><div style="font-size:13px;color:#888">选对应的汉字</div></div>
+    <div class="options-row" id="matchOpts">
+      ${opts.map(o=>`<button class="opt-btn" style="font-size:20px" onclick="matchAns('${o}','${item.ch}')">${o}</button>`).join('')}
+    </div>
+    <div class="answer-feedback" id="matchFb"></div>
+    <div class="action-row">
+      <button class="btn btn-blue btn-sm" onclick="speakZh('${item.ch}')">🔊 听读音</button>
+      <button class="btn btn-purple btn-sm" onclick="litIdx.match++;renderMatch()">🔄 换一题</button>
+      ${!S.tasks.literacy.match?'<button class="btn btn-green btn-sm" onclick="finishLitTask(\'match\')">✅ 完成</button>':''}
+    </div>
+  `;
+}
+
+function matchAns(ans, correct){
+  const fb = document.getElementById('matchFb');
+  if(ans === correct){
+    fb.innerHTML='✅ 配对了！'; fb.className='answer-feedback ok';
+    speakZh(correct);
+  } else {
+    fb.innerHTML='❌ 不对哦，正确答案是 "'+correct+'"'; fb.className='answer-feedback no';
+    addError({q:DATA.literacy.match[litIdx.match%DATA.literacy.match.length].emoji+' = ?', a:correct, cat:'字图配对', tag:'lit'});
+  }
+  document.querySelectorAll('#matchOpts .opt-btn').forEach(b=>{
+    b.style.pointerEvents='none';
+    if(b.textContent===correct) b.classList.add('correct');
+    else if(b.textContent===ans) b.classList.add('wrong');
+  });
+}
+
+function renderStroke(){
+  const el = document.getElementById('lit_stroke');
+  if(!el) return;
+  const c = S.todayChars[0] || DATA.literacy.chars[0];
+  el.innerHTML = `
+    <div class="big-char-display">
+      <div class="big-char">${c.ch}</div>
+      <div class="big-py">${c.py}</div>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,.6)">
+      <p><b>✍️ 笔顺说明：</b></p>
+      <p>1. 按照从上到下、从左到右的顺序写</p>
+      <p>2. 先横后竖，先撇后捺</p>
+      <p>3. 从外到内，先中间后两边</p>
+      <p>4. 用手指在空中描一描，感受每一笔</p>
+      <p>5. 在纸上多写几遍，越写越好！</p>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-blue btn-sm" onclick="speakZh('${c.ch}')">🔊 朗读</button>
+      <button class="btn btn-purple btn-sm" onclick="litIdx.todayChar=(litIdx.todayChar||0)+1;renderStroke()">🔄 换字</button>
+      ${!S.tasks.literacy.stroke?'<button class="btn btn-green btn-sm" onclick="finishLitTask(\'stroke\')">✅ 完成</button>':''}
+    </div>
+  `;
+}
+
+/* ============================================================
+   MODULE: HABITS
+   ============================================================ */
+function renderHabits(p){
+  p.innerHTML = `
+    <div class="status-bar" id="gardenStats"></div>
+    <div class="card">
+      <h3>🌟 每日好习惯打卡</h3>
+      <div class="sub">打卡每次 +20 ☀️ 阳光</div>
+    </div>
+    <div class="task-card ${S.tasks.habits.brushAM==='yes'&&S.tasks.habits.brushPM==='yes'?'done':''}">
+      <div class="head"><h3>🪥 早晚刷牙</h3></div>
+      <div class="habit-check ${S.tasks.habits.brushAM?'done':''}">
+        <span class="nm">☀️ 上午刷牙</span>
+        <div class="btns">
+          <button class="hb-btn yes ${S.tasks.habits.brushAM==='yes'?'sel':''}" onclick="habitAns('brushAM','yes')">✅</button>
+          <button class="hb-btn no ${S.tasks.habits.brushAM==='no'?'sel':''}" onclick="habitAns('brushAM','no')">❌</button>
+        </div>
+      </div>
+      <div class="habit-check ${S.tasks.habits.brushPM?'done':''}">
+        <span class="nm">🌙 下午刷牙</span>
+        <div class="btns">
+          <button class="hb-btn yes ${S.tasks.habits.brushPM==='yes'?'sel':''}" onclick="habitAns('brushPM','yes')">✅</button>
+          <button class="hb-btn no ${S.tasks.habits.brushPM==='no'?'sel':''}" onclick="habitAns('brushPM','no')">❌</button>
+        </div>
+      </div>
+    </div>
+    <div class="task-card ${S.tasks.habits.toys==='yes'?'done':''}">
+      <div class="head"><h3>🧸 整理玩具</h3></div>
+      <div class="habit-check ${S.tasks.habits.toys?'done':''}">
+        <span class="nm">今天整理了吗？</span>
+        <div class="btns">
+          <button class="hb-btn yes ${S.tasks.habits.toys==='yes'?'sel':''}" onclick="habitAns('toys','yes')">✅</button>
+          <button class="hb-btn no ${S.tasks.habits.toys==='no'?'sel':''}" onclick="habitAns('toys','no')">❌</button>
+        </div>
+      </div>
+    </div>
+    <div class="task-card ${S.tasks.habits.manners==='yes'?'done':''}">
+      <div class="head"><h3>🙏 礼貌用语</h3></div>
+      <div class="habit-check ${S.tasks.habits.manners?'done':''}">
+        <span class="nm">说了"请""谢谢"吗？</span>
+        <div class="btns">
+          <button class="hb-btn yes ${S.tasks.habits.manners==='yes'?'sel':''}" onclick="habitAns('manners','yes')">✅</button>
+          <button class="hb-btn no ${S.tasks.habits.manners==='no'?'sel':''}" onclick="habitAns('manners','no')">❌</button>
+        </div>
+      </div>
+    </div>
+  `;
+  updateStats();
+}
+
+function habitAns(key, val){
+  const prev = S.tasks.habits[key];
+  S.tasks.habits[key] = val;
+  if(val === 'yes' && prev !== 'yes'){
+    addSun(20);
+    toast('打卡成功！+20 ☀️','🌟');
+  }
+  // Check all habits done
+  const allDone = S.tasks.habits.brushAM==='yes' && S.tasks.habits.brushPM==='yes' 
+    && S.tasks.habits.toys==='yes' && S.tasks.habits.manners==='yes';
+  if(allDone && !S.bonusClaimed['habits_'+S.date]){
+    S.bonusClaimed['habits_'+S.date] = true;
+    addSun(50);
+    toast('习惯全部完成！额外奖励 50 ☀️！','🎁');
+  }
+  saveState(); updateStats(); renderHabits(document.getElementById('panel_habits'));
+}
+
+/* ============================================================
+   MODULE: BOOKS
+   ============================================================ */
+let bookIdx = {chinese:0, english:0};
+
+function renderBooks(p){
+  p.innerHTML = `
+    <div class="status-bar" id="gardenStats"></div>
+    <div class="task-card ${S.tasks.books.chinese?'done':''}">
+      <div class="head"><h3>📖 经典绘本</h3>${S.tasks.books.chinese?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="bk_chinese"></div>
+    </div>
+    <div class="task-card ${S.tasks.books.english?'done':''}">
+      <div class="head"><h3>📚 英语绘本</h3>${S.tasks.books.english?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div id="bk_english"></div>
+    </div>
+  `;
+  updateStats();
+  renderBookChinese();
+  renderBookEnglish();
+}
+
+function renderBookChinese(){
+  const el = document.getElementById('bk_chinese');
+  if(!el) return;
+  const book = DATA.books.chinese[bookIdx.chinese % DATA.books.chinese.length];
+  el.innerHTML = `
+    <h3 style="margin-bottom:6px">${book.title}</h3>
+    <div class="book-content">${book.text}</div>
+    <div class="action-row">
+      <button class="btn btn-blue btn-sm" onclick="speakZh('${book.text.replace(/'/g,"\\'").substring(0,100)}')">🔊 朗读</button>
+      <button class="btn btn-purple btn-sm" onclick="bookIdx.chinese++;renderBookChinese()">🔄 换一本</button>
+    </div>
+    <div class="question-box" style="margin-top:8px">
+      <div style="font-size:14px;font-weight:bold">❓ ${book.q}</div>
+      <div class="answer-feedback" id="bkCnFb"></div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-green btn-sm" onclick="document.getElementById('bkCnAns').style.display='block';speakZh('${book.ans.replace(/'/g,"\\'")}')">💡 看答案</button>
+      ${!S.tasks.books.chinese?'<button class="btn btn-green btn-sm" onclick="finishBookTask(\'chinese\')">✅ 完成</button>':''}
+    </div>
+    <div id="bkCnAns" style="display:none;background:rgba(200,230,201,.6);padding:10px;border-radius:10px;margin-top:6px;font-size:14px">✅ ${book.ans}</div>
+  `;
+}
+
+function renderBookEnglish(){
+  const el = document.getElementById('bk_english');
+  if(!el) return;
+  const book = DATA.books.english[bookIdx.english % DATA.books.english.length];
+  el.innerHTML = `
+    <h3 style="margin-bottom:6px">📕 ${book.title}</h3>
+    <div class="book-content">
+      <p style="font-weight:bold;color:#1565c0">${book.en}</p>
+      <p style="color:#666">${book.zh}</p>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-blue btn-sm" onclick="speakEn('${book.en.replace(/'/g,"\\'")}')">🔊 Read</button>
+      <button class="btn btn-purple btn-sm" onclick="bookIdx.english++;renderBookEnglish()">🔄 换一本</button>
+    </div>
+    <div class="question-box" style="margin-top:8px">
+      <div style="font-size:14px;font-weight:bold">❓ ${book.q}</div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-green btn-sm" onclick="document.getElementById('bkEnAns').style.display='block';speakEn('${book.ans.replace(/'/g,"\\'")}')">💡 Answer</button>
+      ${!S.tasks.books.english?'<button class="btn btn-green btn-sm" onclick="finishBookTask(\'english\')">✅ 完成</button>':''}
+    </div>
+    <div id="bkEnAns" style="display:none;background:rgba(200,230,201,.6);padding:10px;border-radius:10px;margin-top:6px;font-size:14px">✅ ${book.ans}</div>
+  `;
+}
+
+function finishBookTask(task){
+  if(completeTask('books', task)){
+    toast('完成任务！+30☀️ +1⭐','🎉');
+    renderBooks(document.getElementById('panel_books'));
+  }
+}
+
+/* ============================================================
+   MODULE: SCIENCE
+   ============================================================ */
+let sciIdx = 0;
+
+function renderScience(p){
+  // Pick today's science based on date
+  const dayIdx = new Date().getDate() % DATA.science.length;
+  sciIdx = dayIdx;
+  const item = DATA.science[sciIdx];
+  p.innerHTML = `
+    <div class="status-bar" id="gardenStats"></div>
+    <div class="task-card ${S.tasks.science?'done':''}">
+      <div class="head"><h3>🔬 每日科普</h3>${S.tasks.science?'<span class="done-badge">已完成 ✓</span>':''}</div>
+      <div class="question-box">
+        <div class="big-emoji">${item.emoji}</div>
+        <div style="font-size:16px;font-weight:bold">${item.t}</div>
+      </div>
+      <div class="book-content">${item.text}</div>
+      <div class="action-row">
+        <button class="btn btn-blue btn-sm" onclick="speakZh('${item.text.replace(/'/g,"\\'")}')">🔊 听科普</button>
+      </div>
+      <div class="question-box" style="margin-top:8px">
+        <div style="font-size:14px;font-weight:bold">❓ ${item.q}</div>
+      </div>
+      <div class="answer-feedback" id="sciFb"></div>
+      <div class="action-row">
+        <button class="btn btn-blue btn-sm" onclick="sciAnswer()">❓ 我来答</button>
+        <button class="btn btn-green btn-sm" onclick="document.getElementById('sciAns').style.display='block';speakZh('${item.a.replace(/'/g,"\\'")}')">💡 看答案</button>
+        ${!S.tasks.science?'<button class="btn btn-green btn-sm" onclick="finishSciTask()">✅ 完成</button>':''}
+      </div>
+      <div id="sciAns" style="display:none;background:rgba(200,230,201,.6);padding:10px;border-radius:10px;margin-top:6px;font-size:14px">✅ ${item.a}</div>
+    </div>
+  `;
+  updateStats();
+}
+
+function finishSciTask(){
+  if(completeTask('science', true)){
+    toast('完成任务！+30☀️ +1⭐','🎉');
+    renderScience(document.getElementById('panel_science'));
+  }
+}
+
+function sciAnswer(){
+  const item = DATA.science[sciIdx];
+  const fb = document.getElementById('sciFb');
+  if(fb){
+    fb.innerHTML = '🤔 想一想，然后点"看答案"看看对不对吧！';
+    fb.className = 'answer-feedback';
+    fb.style.color = 'var(--text-l)';
+  }
+  // Show answer area for child to check
+  const ansEl = document.getElementById('sciAns');
+  if(ansEl){
+    ansEl.style.display = 'block';
+    ansEl.innerHTML = '✅ 正确答案：' + item.a + '<br><br>答对了吗？<br><button class="btn btn-green btn-sm" onclick="sciCorrect()">✅ 答对了</button> <button class="btn btn-red btn-sm" onclick="sciWrong()">❌ 没答对</button>';
+    speakZh(item.a);
+  }
+}
+
+function sciCorrect(){
+  const fb = document.getElementById('sciFb');
+  if(fb){ fb.innerHTML='✅ 太棒了！答对了！'; fb.className='answer-feedback ok'; }
+  toast('答对了！','🎉');
+  speakZh('答对了！你真棒！');
+}
+
+function sciWrong(){
+  const item = DATA.science[sciIdx];
+  const fb = document.getElementById('sciFb');
+  if(fb){ fb.innerHTML='没关系，下次一定行！'; fb.className='answer-feedback no'; }
+  addError({q:item.q, a:item.a, cat:'科普', tag:'sci'});
+  toast('已加入错题本，多复习哦','📒');
+}
+
+/* ============================================================
+   MODULE: PET
+   ============================================================ */
+function renderPet(p){
+  p.innerHTML = `
+    <div class="status-bar" id="gardenStats"></div>
+    <div class="card">
+      <div class="pet-display">
+        <svg class="pet-svg ${S.pet.mood>60?'happy':''}" id="petSvg" viewBox="0 0 200 200">
+          ${renderPetSVG()}
+        </svg>
+        <div class="pet-name" onclick="renamePet()" id="petName">${S.pet.name} ✏️</div>
+      </div>
+      <div class="pet-stats">
+        <div class="stat-row">
+          <span class="lbl">🍖 饥饿度</span>
+          <div class="stat-bar"><div class="stat-fill hunger" id="petHunger" style="width:${S.pet.hunger}%"></div></div>
+          <span class="val">${S.pet.hunger}</span>
+        </div>
+        <div class="stat-row">
+          <span class="lbl">🛁 清洁度</span>
+          <div class="stat-bar"><div class="stat-fill clean" id="petClean" style="width:${S.pet.clean}%"></div></div>
+          <span class="val">${S.pet.clean}</span>
+        </div>
+        <div class="stat-row">
+          <span class="lbl">🎾 心情值</span>
+          <div class="stat-bar"><div class="stat-fill mood" id="petMood" style="width:${S.pet.mood}%"></div></div>
+          <span class="val">${S.pet.mood}</span>
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary btn-sm" onclick="feedPet()">🍖 喂食<br><small>☀️10</small></button>
+        <button class="btn btn-blue btn-sm" onclick="washPet()">🛁 洗澡<br><small>☀️15</small></button>
+        <button class="btn btn-pink btn-sm" onclick="playPet()">🎾 逗猫<br><small>⭐2</small></button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>👗 宠物服装店</h3>
+      <div class="sub">用阳光购买衣服给猫咪穿戴</div>
+      <div class="pet-clothes" id="petClothes"></div>
+    </div>
+  `;
+  updateStats();
+  renderPetClothes();
+}
+
+function renderPetSVG(){
+  const equipped = S.pet.equippedClothes || [];
+  let extra = '';
+  if(equipped.includes('hat')) extra += '<text x="100" y="38" text-anchor="middle" font-size="28">🎩</text>';
+  if(equipped.includes('scarf')) extra += '<text x="100" y="150" text-anchor="middle" font-size="24">🧣</text>';
+  if(equipped.includes('bow')) extra += '<text x="135" y="80" text-anchor="middle" font-size="22">🎀</text>';
+  if(equipped.includes('glasses')) extra += '<text x="100" y="100" text-anchor="middle" font-size="20">👓</text>';
+  
+  return `
+    <ellipse cx="100" cy="115" rx="65" ry="60" fill="#f4a460"/>
+    <polygon points="45,65 55,30 72,55" fill="#f4a460" stroke="#d4924a" stroke-width="1"/>
+    <polygon points="128,55 145,30 155,65" fill="#f4a460" stroke="#d4924a" stroke-width="1"/>
+    <polygon points="50,58 57,42 65,53" fill="#ffc0cb"/>
+    <polygon points="135,53 143,42 150,58" fill="#ffc0cb"/>
+    <circle cx="78" cy="100" r="10" fill="#fff"/>
+    <circle cx="122" cy="100" r="10" fill="#fff"/>
+    <circle cx="78" cy="102" r="6" fill="#333"/>
+    <circle cx="122" cy="102" r="6" fill="#333"/>
+    <circle cx="80" cy="99" r="2" fill="#fff"/>
+    <circle cx="124" cy="99" r="2" fill="#fff"/>
+    <polygon points="95,118 105,118 100,128" fill="#ff9988"/>
+    <path d="M100,128 Q88,138 78,132" stroke="#333" fill="none" stroke-width="2" stroke-linecap="round"/>
+    <path d="M100,128 Q112,138 122,132" stroke="#333" fill="none" stroke-width="2" stroke-linecap="round"/>
+    <line x1="38" y1="110" x2="68" y2="112" stroke="#999" stroke-width="1.5"/>
+    <line x1="38" y1="122" x2="68" y2="120" stroke="#999" stroke-width="1.5"/>
+    <line x1="132" y1="112" x2="162" y2="110" stroke="#999" stroke-width="1.5"/>
+    <line x1="132" y1="120" x2="162" y2="122" stroke="#999" stroke-width="1.5"/>
+    <ellipse cx="100" cy="160" rx="25" ry="15" fill="#f4a460" opacity="0.6"/>
+    ${extra}
+  `;
+}
+
+function renderPetClothes(){
+  const el = document.getElementById('petClothes');
+  if(!el) return;
+  el.innerHTML = DATA.petClothes.map(c=>{
+    const owned = S.pet.clothes.includes(c.id);
+    const equipped = (S.pet.equippedClothes||[]).includes(c.id);
+    const canBuy = S.sun >= c.cost;
+    let action = '';
+    if(owned){
+      action = equipped ? '✅ 已穿戴' : '👉 点击穿戴';
+    } else {
+      action = canBuy ? '☀️'+c.cost : '☀️不足';
+    }
+    return `<div class="cloth-item ${equipped?'equipped':''} ${!owned&&!canBuy?'disabled':''}" onclick="${owned?`toggleCloth('${c.id}')`:canBuy?`buyCloth('${c.id}')`:''}">
+      <div class="emoji">${c.emoji}</div>
+      <div class="nm">${c.name}</div>
+      <div class="cost">${action}</div>
+    </div>`;
+  }).join('');
+}
+
+function feedPet(){
+  if(S.sun < 10){ toast('阳光不足！需要 10 ☀️','☀️'); return; }
+  S.sun -= 10;
+  S.pet.hunger = Math.min(100, S.pet.hunger + 20);
+  saveState(); updateStats();
+  petAnimation('🍖');
+  toast('猫咪吃饱了！','😋');
+}
+
+function washPet(){
+  if(S.sun < 15){ toast('阳光不足！需要 15 ☀️','☀️'); return; }
+  S.sun -= 15;
+  S.pet.clean = Math.min(100, S.pet.clean + 25);
+  saveState(); updateStats();
+  petAnimation('🛁');
+  toast('猫咪变干净了！','✨');
+}
+
+function playPet(){
+  if(S.stars < 2){ toast('星星不足！需要 2 ⭐','⭐'); return; }
+  S.stars -= 2;
+  S.pet.mood = Math.min(100, S.pet.mood + 30);
+  saveState(); updateStats();
+  petAnimation('🎾');
+  toast('猫咪好开心！','😄');
+}
+
+function petAnimation(emoji){
+  const svg = document.getElementById('petSvg');
+  if(svg){
+    svg.classList.add('happy');
+    setTimeout(()=>svg.classList.remove('happy'), 2000);
+  }
+  // Show floating heart
+  const display = document.querySelector('.pet-display');
+  if(display){
+    const heart = document.createElement('div');
+    heart.style.cssText = 'position:absolute;top:30%;left:50%;transform:translateX(-50%);font-size:24px;pointer-events:none;animation:heartpop 1s ease forwards';
+    heart.textContent = emoji;
+    display.appendChild(heart);
+    setTimeout(()=>heart.remove(), 1000);
+  }
+  renderPet(document.getElementById('panel_pet'));
+}
+
+function buyCloth(id){
+  const c = DATA.petClothes.find(x=>x.id===id);
+  if(!c) return;
+  if(S.sun < c.cost){ toast('阳光不足！','☀️'); return; }
+  S.sun -= c.cost;
+  S.pet.clothes.push(id);
+  saveState(); updateStats();
+  renderPet(document.getElementById('panel_pet'));
+  toast('购买了 '+c.name+'！','👗');
+}
+
+function toggleCloth(id){
+  if(!S.pet.equippedClothes) S.pet.equippedClothes = [];
+  const idx = S.pet.equippedClothes.indexOf(id);
+  if(idx >= 0){
+    S.pet.equippedClothes.splice(idx, 1);
+    toast('已脱下 '+DATA.petClothes.find(c=>c.id===id).name,'👗');
+  } else {
+    S.pet.equippedClothes.push(id);
+    toast('已穿戴 '+DATA.petClothes.find(c=>c.id===id).name,'👗');
+  }
+  saveState();
+  renderPet(document.getElementById('panel_pet'));
+}
+
+function renamePet(){
+  const name = prompt('给猫咪取个名字吧：', S.pet.name);
+  if(name && name.trim()){
+    S.pet.name = name.trim();
+    saveState();
+    renderPet(document.getElementById('panel_pet'));
+    toast('改名成功！','🐱');
+  }
+}
+
+/* ============================================================
+   MODULE: ERRORS
+   ============================================================ */
+function renderErrors(p){
+  p.innerHTML = `
+    <div class="status-bar" id="gardenStats"></div>
+    <div class="card">
+      <h3>📒 错题本</h3>
+      <div class="sub">共 ${S.errors.length} 道错题，${S.errors.filter(e=>e.mastered).length} 道已掌握</div>
+    </div>
+    <div id="errList"></div>
+  `;
+  updateStats();
+  renderErrList();
+}
+
+function renderErrList(){
+  const el = document.getElementById('errList');
+  if(!el) return;
+  if(S.errors.length === 0){
+    el.innerHTML = '<div class="card"><div class="err-empty">🎉 还没有错题，继续加油！</div></div>';
+    return;
+  }
+  el.innerHTML = S.errors.map((e,i)=>`
+    <div class="err-item ${e.mastered?'mastered':''}" id="err_${e.id}">
+      <div class="top">
+        <span class="q">${e.q}</span>
+        <span class="tag tag-${e.tag||'err'}">${e.cat||'错题'}</span>
+      </div>
+      <div class="ans">✅ 正确答案：${e.a}</div>
+      <div class="action-row">
+        <button class="btn btn-blue btn-sm" onclick="reviewErr('${e.id}')">📖 复习</button>
+        <button class="btn btn-green btn-sm" onclick="masterErr('${e.id}')">✅ 已掌握</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function reviewErr(id){
+  const el = document.getElementById('err_'+id);
+  if(el){
+    el.classList.toggle('reviewing');
+    if(el.classList.contains('reviewing')){
+      const err = S.errors.find(e=>e.id===id);
+      if(err) speakZh(err.a);
+    }
+  }
+}
+
+function masterErr(id){
+  const idx = S.errors.findIndex(e=>e.id===id);
+  if(idx >= 0){
+    S.errors[idx].mastered = true;
+    saveState();
+    updateErrBadge();
+    renderErrList();
+    toast('已掌握！移出错题本','✅');
+  }
+}
+
+/* ============================================================
+   FOOTER FUNCTIONS
+   ============================================================ */
+function showEncourage(){
+  const msg = DATA.encourages[Math.floor(Math.random()*DATA.encourages.length)];
+  showModal('🌟 鼓励', `<p style="font-size:20px;text-align:center;line-height:1.8">${msg}</p>`, null);
+}
+
+function showReview(){
+  const t = S.tasks;
+  const allTasks = [
+    {mod:'英语',items:[{n:'儿歌磨耳朵',d:t.english.nursery},{n:'生活口语',d:t.english.oral},{n:'单词小侦探',d:t.english.words}]},
+    {mod:'思维',items:[{n:'找不同',d:t.thinking.findDiff},{n:'数一数',d:t.thinking.count},{n:'形状',d:t.thinking.shape},{n:'分类收纳',d:t.thinking.sort},{n:'数与量',d:t.thinking.math}]},
+    {mod:'识字',items:[{n:'今日6字',d:t.literacy.sixChars},{n:'今日认字',d:t.literacy.todayChar},{n:'字图配对',d:t.literacy.match},{n:'笔顺描红',d:t.literacy.stroke}]},
+    {mod:'习惯',items:[{n:'上午刷牙',d:t.habits.brushAM==='yes'},{n:'下午刷牙',d:t.habits.brushPM==='yes'},{n:'整理玩具',d:t.habits.toys==='yes'},{n:'礼貌用语',d:t.habits.manners==='yes'}]},
+    {mod:'绘本',items:[{n:'中文绘本',d:t.books.chinese},{n:'英语绘本',d:t.books.english}]},
+    {mod:'科普',items:[{n:'每日科普',d:t.science}]}
+  ];
+  const total = allTasks.reduce((s,m)=>s+m.items.length,0);
+  const done = allTasks.reduce((s,m)=>s+m.items.filter(i=>i.d).length,0);
+  const rate = Math.round(done/total*100);
+  
+  let html = `<div style="text-align:center;margin-bottom:12px">
+    <div style="font-size:36px;font-weight:bold;color:${rate>=60?'#66bb6a':rate>=30?'#f9b81b':'#ef5350'}">${rate}%</div>
+    <div style="font-size:13px;color:#888">今日完成 ${done}/${total}</div>
+  </div>`;
+  
+  allTasks.forEach(m=>{
+    const mDone = m.items.filter(i=>i.d).length;
+    const mRate = Math.round(mDone/m.items.length*100);
+    html += `<div style="margin-bottom:8px">
+      <div style="font-weight:bold;font-size:13px">${m.mod} (${mDone}/${m.items.length})</div>
+      <div style="background:#eee;border-radius:6px;height:8px;overflow:hidden;margin-top:2px">
+        <div style="width:${mRate}%;height:100%;background:${mRate>=60?'#66bb6a':mRate>=30?'#f9b81b':'#ef5350'};border-radius:6px"></div>
+      </div>
+    </div>`;
+  });
+  
+  html += `<div style="margin-top:12px;font-size:13px">
+    <div>☀️ 阳光值：${S.sun}</div>
+    <div>⭐ 星星：${S.stars}</div>
+    <div>🌻 植物数量：${S.plants}</div>
+    <div>📒 错题：${S.errors.filter(e=>!e.mastered).length} 道待复习</div>
+  </div>`;
+  
+  showModal('📊 今日复盘', html, null);
+}
+
+function showSettings(){
+  showModal('⚙️ 功能说明', `
+    <p><b>🌻 花园</b>：完成任务赚阳光和星星，布置花园、买植物、养宠物</p>
+    <p><b>🗽 英语</b>：儿歌磨耳朵、生活口语跟读（可录音）、单词选择</p>
+    <p><b>🧠 思维</b>：找不同、数一数、形状、分类收纳、加减法</p>
+    <p><b>📚 识字</b>：每日6字、认字朗读、字图配对、笔顺描红</p>
+    <p><b>🌟 习惯</b>：刷牙、整理玩具、礼貌用语打卡</p>
+    <p><b>📖 绘本</b>：中英文绘本故事，朗读+问答</p>
+    <p><b>🔬 科普</b>：每天一个科普小知识</p>
+    <p><b>🐱 宠物</b>：喂食、洗澡、逗猫，买衣服</p>
+    <p><b>📒 错题</b>：自动收集答错的题目，复习后移除</p>
+    <p style="margin-top:8px;color:#888;font-size:12px">数据保存在本地浏览器中，每天自动重置任务进度。阳光、星星、植物、宠物状态会保留。</p>
+  `, null);
+}
+
+function resetAll(){
+  showModal('⚠️ 重置确认', '<p style="color:#e53935;font-weight:bold">确定要清空所有进度吗？</p><p>阳光、星星、植物、宠物、错题、任务记录全部清除，无法恢复！</p>', ()=>{
+    localStorage.removeItem('bluey_kids_app');
+    S = defaultState();
+    pickTodayChars();
+    saveState();
+    updateErrBadge();
+    showModule('garden');
+    toast('已重置，重新开始吧！','🔄');
+  });
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+function showModal(title, html, onConfirm){
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `<h2>${title}</h2>${html}<button class="btn btn-outline close-btn" style="width:100%" onclick="closeModal()">关闭</button>`;
+  if(onConfirm){
+    box.innerHTML = `<h2>${title}</h2>${html}
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-red" style="flex:1" id="modalConfirm">确定</button>
+        <button class="btn btn-outline" style="flex:1" onclick="closeModal()">取消</button>
+      </div>`;
+    setTimeout(()=>{
+      document.getElementById('modalConfirm')?.addEventListener('click', ()=>{ onConfirm(); closeModal(); });
+    }, 0);
+  }
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+}
+
+/* ============================================================
+   DATE
+   ============================================================ */
+function updateDate(){
+  const d = new Date();
+  const week = ['日','一','二','三','四','五','六'][d.getDay()];
+  document.getElementById('dateDisplay').textContent = 
+    `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 星期${week}`;
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init(){
+  // Load voices
+  if(window.speechSynthesis){
+    speechSynthesis.onvoiceschanged = ()=>{};
+  }
+  
+  loadState();
+  updateDate();
+  updateErrBadge();
+  
+  // Navigation
+  document.querySelectorAll('.nav-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>showModule(btn.dataset.module));
+  });
+  
+  // Show garden by default
+  showModule('garden');
+  
+  // Close modal on overlay click
+  document.getElementById('modal').addEventListener('click', (e)=>{
+    if(e.target.id === 'modal') closeModal();
+  });
+}
+
+// Start
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
